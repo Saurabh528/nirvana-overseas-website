@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.DS_Store
+*.pptx
+assets/originals/
+assets/styled/
+assets/generation.log
