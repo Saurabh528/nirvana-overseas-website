@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /nirvana-overseas-website/product/example-
+Sitemap: https://saurabh528.github.io/nirvana-overseas-website/sitemap.xml

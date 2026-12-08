@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Capabilities</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow">Capabilities</span>
+    <h1>From brief to <em>shipped carton.</em></h1>
+    <p class="lead">One team handles development, sampling, production, quality control and export coordination, whether you choose from our catalogue or bring your own design.</p>
+  </header>
+</div>
+
+<section class="section tight">
+  <div class="wrap rows">
+    <div class="row reveal"><h3>Product development</h3><div><p>Send a mood board, a reference image or a specification. Our studio develops artwork, colourways and construction, and makes physical samples for your approval.</p><ul><li>Artwork and print development</li><li>Colour matching to your palette</li><li>Sampling in our designs or yours</li></ul></div></div>
+    <div class="row reveal"><h3>Manufacturing &amp; sourcing</h3><div><p>We produce in our own facility in Noida and through partner manufacturers in India selected for each product type, so one supplier can cover cushions, kitchen and table linen and bedding.</p><div class="ph-box">Specify which processes are in-house (e.g. embroidery, stitching, finishing) and which are with partners (e.g. weaving, rotary printing), and add monthly capacity per category you can commit to.</div></div></div>
+    <div class="row reveal"><h3>Customisation</h3><div><p>Catalogue designs are a starting point. We adapt:</p><ul><li>Colourways, prints and weaves</li><li>Sizes and formats</li><li>Base fabrics and backs</li><li>Embroidery, beadwork, tufting and trims</li><li>Set composition (e.g. towels in twos or threes)</li></ul></div></div>
+    <div class="row reveal"><h3>Private label</h3><div><p>Developed for you, under your name: your labels, swing tags, bands and retail packaging, and designs kept to your range.</p></div></div>
+    <div class="row reveal"><h3>Quality control</h3><div><p>Bulk production follows an approved sample. Every piece is inspected for stitching, measurements and finish before packing.</p><div class="ph-box">Add your inspection standard (e.g. AQL level), in-line check points and any third-party inspection you accept.</div></div></div>
+    <div class="row reveal"><h3>Bulk orders &amp; export</h3><div><p>Export packing, documentation and coordination with your forwarder. Kitchen towels are quoted FOB Mumbai; other products are quoted per order.</p></div></div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Process</span><h2>How an order runs.</h2></div></div>
+    <div class="numbered reveal">
+      <div><h3>Brief</h3><p>Share references, colours, sizes, quantities and target price, or pick from the catalogue.</p></div>
+      <div><h3>Design &amp; sample</h3><p>We develop artwork and send physical samples for approval.</p></div>
+      <div><h3>Production</h3><p>Bulk production against the approved sample.</p></div>
+      <div><h3>Quality check</h3><p>Inspection of stitching, measurements and finish before packing.</p></div>
+      <div><h3>Export</h3><p>Packing, documentation and shipping coordination.</p></div>
+    </div>
+  </div>
+</section>
+{{ band("Have a product in development?", "Tell us what it is, the quantities and your timeline. We will tell you honestly whether we are the right partner.", "Discuss your project", "/contact.html?intent=customisation") }}
+{% endblock %}

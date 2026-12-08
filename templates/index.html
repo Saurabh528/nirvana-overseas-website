@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, band %}
+{% block head %}<link rel="preload" as="image" href="{{ hero_img }}">{% endblock %}
+{% block main %}
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Home textiles · Manufacturer &amp; exporter, India</span>
+    <h1>Home textiles, developed to <em>your brief.</em></h1>
+    <p class="lead">Cushion covers, kitchen and table linen, and bedding: designed, sampled and produced in India for retailers, brands, importers and hospitality groups.</p>
+    <div class="btn-row">
+      <a href="/products.html" class="btn btn-primary">Explore products</a>
+      <a href="/contact.html" class="btn btn-outline">Request a quote</a>
+    </div>
+    <div class="hero-note"><span>25+ international clients</span><span>{{ total }} current designs</span><span>Samples on request</span><span>Private label</span></div>
+  </div>
+  <div class="hero-media"><img src="{{ hero_img }}" alt="A dining table dressed in the Harvest Plaid tablecloth, runner, napkins and chair pads" fetchpriority="high"></div>
+</section>
+
+<!-- 2. PRODUCT CATEGORIES -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Products</span><h2>Finished products, ready to <em>adapt.</em></h2></div>
+      <p>Every design below can be produced as shown or adapted in colour, size, fabric and finish for your range.</p>
+    </div>
+    <div class="cat-grid">
+      {% for c in categories %}
+      <a class="cat-card reveal" href="/products.html?cat={{ c.slug }}">
+        <div class="img"><img src="{{ c.image }}" alt="{{ c.name }}" loading="lazy"></div>
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.count }} design{{ "s" if c.count != 1 }} · {{ c.short }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="also reveal"><b>Also developed to order:</b> curtains, pillow covers and other home textiles to your specification. <a class="link" href="/contact.html?intent=customisation">Send us a brief</a></p>
+  </div>
+</section>
+
+<!-- 3. ABOUT -->
+<section class="section tint">
+  <div class="wrap split">
+    <div class="img reveal"><img src="{{ about_img }}" alt="Handwoven cotton cushion with bobble texture and corner tassels" loading="lazy"></div>
+    <div class="reveal">
+      <span class="eyebrow">About Nirvana Overseas</span>
+      <h2>A development and production partner, not just a supplier.</h2>
+      <p class="lead">Founded in 2016 by a textile professional with 35 years in production, we work from our own facility in Noida and a network of partner manufacturers across India. You get one team from first sketch to shipped carton.</p>
+      <a class="link" href="/about.html">More about us</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CAPABILITIES -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Capabilities</span><h2>What we do for <em>your range.</em></h2></div>
+      <a class="link" href="/capabilities.html">All capabilities</a>
+    </div>
+    <div class="numbered reveal">
+      {% for t, d in capabilities %}<div><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. FEATURED PRODUCTS -->
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Featured</span><h2>Current <em>designs.</em></h2></div>
+      <a class="link" href="/products.html">View all {{ total }} products</a>
+    </div>
+    <div class="grid">{% for p in featured %}{{ card(p) }}{% endfor %}</div>
+  </div>
+</section>
+
+<!-- 6. QUALITY & RESPONSIBILITY -->
+<section class="section tint">
+  <div class="wrap split rev">
+    <div class="img reveal"><img src="{{ quality_img }}" alt="Close view of woven kitchen towels showing waffle, herringbone and gingham weaves" loading="lazy"></div>
+    <div class="reveal">
+      <span class="eyebrow">Quality &amp; responsibility</span>
+      <h2>Checked before it is packed.</h2>
+      <ol class="steps">
+        <li><b>Approved sample first.</b> Bulk production starts only against a sample you have signed off.</li>
+        <li><b>Piece-by-piece inspection.</b> Every piece is checked for stitching, measurements and finish before packing.</li>
+        <li><b>Documented materials.</b> Composition and construction are stated on every product page and spec sheet, such as the 80/20 recycled cotton in our kitchen towels.</li>
+      </ol>
+      <p style="margin-top:22px"><a class="link" href="/responsibility.html">How we work responsibly</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MARKETS & BUYERS -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Who we work with</span><h2>Built around how <em>you buy.</em></h2></div>
+    </div>
+    <div class="segments reveal">
+      {% for s in segments %}
+      <div><h3>{{ s.title }}</h3><p>{{ s.text }}</p><a class="link" href="/contact.html?buyer={{ s.key }}">{{ s.cta }}</a></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 8. FINAL ENQUIRY -->
+{{ band("Tell us what you are developing.", "Share a reference, a target price or a shortlist from the catalogue. We reply within one working day with options, samples and a clear quotation.", "Request a quote") }}
+{% endblock %}

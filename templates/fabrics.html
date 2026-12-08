@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Fabrics</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow">Fabrics &amp; materials</span>
+    <h1>The bases behind <em>our products.</em></h1>
+    <p class="lead">Our focus is finished products. These are the fabrics we work with most, each linked to products made from it. Ask us about supplying them for your own development or production.</p>
+  </header>
+</div>
+<section class="section tight">
+  <div class="wrap fabric-grid">
+    {% for f in fabrics %}
+    <div class="fabric reveal">
+      <h3>{{ f.name }}</h3>
+      <p>{{ f.text }}</p>
+      {% if f.used %}<div class="used">Used in: {% for p in f.used %}<a href="/product/{{ p.id }}.html">{{ p.name }}</a>{{ ", " if not loop.last }}{% endfor %}{% if f.more %} and {{ f.more }} more{% endif %}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="wrap" style="margin-top:28px"><div class="ph-box">Add fabric minimums, widths and lead times for fabric-only orders, if you supply by the metre.</div></div>
+</section>
+{{ band("Need a fabric for your own production?", "Tell us the construction, width, finish and quantity you need.", "Enquire about fabrics", "/contact.html?intent=quote&product=fabrics") }}
+{% endblock %}

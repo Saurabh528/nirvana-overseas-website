@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title }}{% endblock %}</title>
+<meta name="description" content="{{ description }}">
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ site_url }}{{ path }}">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+{% if og_image %}<meta property="og:image" content="{{ site_url }}{{ og_image }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v={{ v.css }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f1c18'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23f7f3ec' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<script>window.SITE_BASE = "{{ base_path }}";</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar"><div class="wrap">
+  <span>Wholesale and private label · Samples on request</span>
+  <span class="hide-sm"><a href="mailto:{{ company.email }}">{{ company.email }}</a> &nbsp;·&nbsp; <a href="tel:{{ company.phone_tel }}">{{ company.phone }}</a></span>
+</div></div>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="/" class="logo" aria-label="Nirvana Overseas, home"><b>NIRVANA</b><span>OVERSEAS</span></a>
+    <ul class="nav-links">
+      {% for item in nav %}
+      <li><a href="{{ item.href }}"{% if item.key == active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% if item.children %}<ul class="dd">{% for c in item.children %}<li><a href="{{ c.href }}">{{ c.label }}</a></li>{% endfor %}</ul>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="nav-right">
+      <a class="quote-link" href="/contact.html#quote-list">Quote list <span class="n" data-quote-count data-n="0">0</span></a>
+      <a class="btn btn-primary" href="/contact.html">Request a Quote</a>
+      <button class="menu-btn" aria-label="Menu" aria-controls="drawer" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+  <div class="drawer" id="drawer">
+    <ul>
+      {% for item in nav %}
+      <li><a href="{{ item.href }}"{% if item.key == active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {% if item.children %}{% for c in item.children %}<li class="sub"><a href="{{ c.href }}">{{ c.label }}</a></li>{% endfor %}{% endif %}
+      {% endfor %}
+      <li><a href="/contact.html#quote-list">Quote list (<span data-quote-count data-n="0">0</span>)</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <a href="/" class="logo"><b>NIRVANA</b><span>OVERSEAS</span></a>
+        <p>Home textiles developed, made and shipped from Noida, India, for retailers, brands, importers and hospitality groups.</p>
+      </div>
+      <div><h4>Products</h4><ul>
+        {% for c in categories %}<li><a href="/products.html?cat={{ c.slug }}">{{ c.name }}</a></li>{% endfor %}
+        <li><a href="/fabrics.html">Fabrics</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about.html">About us</a></li><li><a href="/capabilities.html">Capabilities</a></li>
+        <li><a href="/responsibility.html">Responsibility</a></li><li><a href="/resources.html">Resources</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:{{ company.email }}">{{ company.email }}</a></li>
+        <li><a href="tel:{{ company.phone_tel }}">{{ company.phone }}</a></li>
+        <li><a href="{{ company.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="{{ company.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+        <li>{{ company.city }}</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© {{ year }} Nirvana Overseas</span><span>{{ company.address_short }}</span></div>
+  </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+<script src="/js/main.js?v={{ v.js }}"></script>
+</body>
+</html>

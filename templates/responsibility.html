@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Responsibility</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow">Responsibility</span>
+    <h1>Quality and responsibility, <em>stated plainly.</em></h1>
+    <p class="lead">We would rather show you how we work than print badges. This page lists what we do today; we add certifications only once they are in hand.</p>
+  </header>
+</div>
+
+<section class="section tight">
+  <div class="wrap rows">
+    <div class="row reveal"><h3>Materials</h3><div><p>Most of our range is made from natural fibres, mainly cotton. Our kitchen towels are woven from recycled cotton yarn (80/20 recycled cotton), 190 gsm, available on a regular basis.</p><p>Composition and construction are listed on every product page and spec sheet.</p><p><a class="link" href="/products.html?cat=kitchen-textiles">See the recycled cotton towels</a></p></div></div>
+    <div class="row reveal"><h3>Quality process</h3><div><ol class="steps"><li><b>Approved sample.</b> Bulk production starts only against your signed-off sample.</li><li><b>Final inspection.</b> Every piece is checked for stitching, measurements and finish before packing.</li></ol></div></div>
+    <div class="row reveal"><h3>People &amp; workplace</h3><div class="ph-box">Describe working hours, wages policy, health and safety, and how partner units are selected and visited. Keep to what you can document.</div></div>
+    <div class="row reveal"><h3>Certifications &amp; audits</h3><div class="ph-box">List only certificates and audits currently held, with certificate number and validity date. If none are held yet, remove this block rather than leaving it empty.</div></div>
+    <div class="row reveal"><h3>Testing</h3><div class="ph-box">State whether you arrange product testing (e.g. colourfastness, dimensional stability) and with which laboratories, or remove this block.</div></div>
+  </div>
+</section>
+{{ band("Have a compliance checklist?", "Send us your supplier requirements and we will answer each point directly.", "Send your requirements", "/contact.html?intent=quote") }}
+{% endblock %}

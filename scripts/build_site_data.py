@@ -1,6 +1,7 @@
 """Build site/data/products.js + web-optimised images from catalog.json.
 
 Prefers the AI-restaged image (assets/styled/...png) when it exists, else the original photo.
+For design boards (KEEP_ORIGINAL collections) the restaged scene is added first and the board is kept too.
 Re-run after generating backgrounds: python scripts/build_site_data.py
 """
 import json, re
@@ -19,10 +20,11 @@ TECH = [("Hand embroidery", r"embroider|chain.?stitch|crewel|blanket.?stitch|kan
         ("Digital print", r"print"),
         ("Faux fur & plush", r"faux fur|plush")]
 COLOR = [("Blue", r"blue|indigo|navy|denim|teal|aqua|cornflower|slate"),
-         ("Red & Rust", r"red|rust|coral|brick|tomato"),
-         ("Green", r"green|sage|olive|evergreen|pine|fir"),
+         ("Red & Rust", r"\bred\b|rust|coral|brick|tomato"),
+         ("Green", r"green|sage|olive|evergreen|pine|fir|emerald|mint"),
          ("Gold & Mustard", r"gold|mustard|ochre|yellow|sunflower|caramel|champagne"),
          ("Pink & Lilac", r"pink|blush|lilac|violet"),
+         ("Brown & Charcoal", r"brown|cocoa|chocolate|charcoal|black"),
          ("Neutral", r"ivory|white|cream|natural|oatmeal|grey|taupe|sand|linen|silver|pewter")]
 
 
@@ -32,28 +34,47 @@ def save(src: Path, stem: str):
     for tag, edge in (("sm", 720), ("lg", 1600)):
         c = im.copy(); c.thumbnail((edge, edge), Image.LANCZOS)
         p = IMG / f"{stem}-{tag}.webp"; c.save(p, "WEBP", quality=82, method=6)
-        out[tag] = f"assets/products/{p.name}"
+        out[tag] = f"/assets/products/{p.name}"
     out["w"], out["h"] = im.size
     return out
 
+
+CATEGORY_SLUG = {"Cushion cover": "cushion-covers", "Chair pad": "cushion-covers", "Seat cushion": "cushion-covers",
+                 "Box cushion": "cushion-covers",
+                 "Kitchen towel set": "kitchen-textiles", "Kitchen towel": "kitchen-textiles", "Apron": "kitchen-textiles",
+                 "Oven glove": "kitchen-textiles", "Double oven glove": "kitchen-textiles", "Pot holder": "kitchen-textiles",
+                 "Tablecloth": "table-linen", "Table runner": "table-linen", "Placemat": "table-linen", "Napkin": "table-linen",
+                 "Tote bag": "lifestyle", "Kitchen & table set": "table-kitchen-sets", "Duvet cover set": "bedding"}
+KEEP_ORIGINAL = {"kitchen-table-coordinates"}
 
 cat = json.loads((ROOT / "catalog.json").read_text())
 products = []
 for c in cat:
     if not c.get("publishable", True):
         continue
-    imgs = []
+    imgs, boards = [], []
     for orig in c["images"]:
         o = ROOT / orig
         styled = ROOT / "assets" / "styled" / c["collection"] / f"{o.stem}.png"
+        if c["collection"] in KEEP_ORIGINAL:
+            if styled.exists():
+                imgs.append(save(styled, f"{o.stem}-scene") | {"styled": True})
+            boards.append(save(o, o.stem) | {"styled": False})
+            continue
         src = styled if styled.exists() else o
-        imgs.append(save(src, o.stem) | {"styled": styled.exists()})
+        imgs.append(save(src, o.stem) | {"styled": styled.exists(), "kind": "Styled image" if styled.exists() else "Product photo"})
+    for b in boards: b["kind"] = "Design board"
+    for i in imgs: i.setdefault("kind", "Styled image")
+    imgs += boards
     text = f'{c["visual"]} {c.get("spec") or ""}'.lower()
     products.append({
         "id": c["id"], "ref": c["ref"], "name": c["name"], "collection": c["collection"],
         "collectionName": c["collection_name"], "size": c["size"], "format": c["format"],
         "visual": c["visual"], "spec": c.get("spec"),
-        "techniques": [t for t, rx in TECH if re.search(rx, text)],
+        "category": c.get("category", "Cushion cover"),
+        "categorySlug": CATEGORY_SLUG[c.get("category", "Cushion cover")],
+        "moq": c.get("moq"), "leadTime": c.get("lead_time"), "gsm": c.get("gsm"), "incoterm": c.get("incoterm"),
+        "techniques": c.get("techniques") or [t for t, rx in TECH if re.search(rx, text)],
         "colors": [n for n, rx in COLOR if re.search(rx, c["visual"].lower())] or ["Neutral"],
         "images": imgs,
     })

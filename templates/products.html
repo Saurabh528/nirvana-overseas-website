@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, band %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Products</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow" id="ph-eyebrow">Product catalogue</span>
+    <h1 id="ph-title">All products</h1>
+    <p class="lead" id="ph-lead">{{ total }} current designs across cushions, kitchen textiles, table linen, coordinated ranges, bedding and lifestyle. Every design can be adapted to your specification. Add designs to your quote list to enquire about several at once.</p>
+  </header>
+
+  <section id="catalogue" aria-label="Catalogue">
+    <div class="cat-tabs" role="group" aria-label="Category">
+      <button type="button" data-cat="" aria-pressed="true">All <span class="n">{{ total }}</span></button>
+      {% for c in categories %}<button type="button" data-cat="{{ c.slug }}" aria-pressed="false" data-title="{{ c.name }}" data-lead="{{ c.lead }}">{{ c.name }} <span class="n">{{ c.count }}</span></button>{% endfor %}
+    </div>
+
+    <details class="filters" id="filters">
+      <summary>Refine: collection, technique, colour</summary>
+      <div class="filter-row">
+        <select class="select" id="f-coll" aria-label="Collection"><option value="">All collections</option>
+          {% for k, name in collections %}<option value="{{ k }}">{{ name }}</option>{% endfor %}</select>
+        <select class="select" id="f-tech" aria-label="Technique"><option value="">All techniques</option>
+          {% for t in techniques %}<option>{{ t }}</option>{% endfor %}</select>
+        <div class="swatches" role="group" aria-label="Colour">
+          {% for name, hex in colors %}<button type="button" data-color="{{ name }}" title="{{ name }}" aria-label="{{ name }}" aria-pressed="false" style="background:{{ hex }}"></button>{% endfor %}
+        </div>
+        <input class="search" id="f-q" type="search" placeholder="Search by name, code or material" aria-label="Search products">
+      </div>
+    </details>
+
+    <div class="result-bar"><span id="count" aria-live="polite">{{ total }} products</span><button type="button" class="link" id="reset" hidden>Clear filters</button></div>
+    <div class="grid" id="grid">{% for p in products %}{{ card(p, loop.index > 8) }}{% endfor %}</div>
+    <div class="empty" id="empty" hidden><h3>No products match these filters.</h3><p class="muted">Clear a filter, or <a class="link" href="/contact.html?intent=customisation">send us a brief</a> and we will develop it.</p></div>
+  </section>
+</div>
+<div style="height:var(--section)"></div>
+{{ band("Can't find the exact product?", "Most of our business is developed to order. Send a reference image, a mood board or a specification and we will sample it for you.", "Send a brief", "/contact.html?intent=customisation") }}
+{% endblock %}

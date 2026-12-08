@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, band %}
+{% macro val(v) %}{% if v is mapping %}{% if v.ph %}<span class="ph-tag"></span>{% endif %}{{ v.text }}{% else %}{{ v }}{% endif %}{% endmacro %}
+{% block head %}
+{% if not p.example %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+{% endblock %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li>
+    <li><a href="/products.html?cat={{ cat.slug }}">{{ cat.name }}</a></li><li aria-current="page">{{ p.name }}</li></ol></nav>
+
+  {% if p.example %}<div class="ph-box no-print" style="margin-top:18px">Template example. Every specification and image on this page is placeholder content showing how a product page is laid out. Not a catalogue product; hidden from search engines.</div>{% endif %}
+
+  <div class="print-only print-head" style="display:none"><span><b>NIRVANA OVERSEAS</b> · Product specification</span><span>{{ company.email }} · {{ company.phone }} · {{ site_url }}/product/{{ p.id }}.html</span></div>
+
+  <div class="pdp">
+    <div class="gallery{% if p.images|length > 1 %} has-thumbs{% endif %}" data-gallery>
+      <div class="main" data-main><img src="{{ p.images[0].lg }}" alt="{{ p.name }}: {{ p.images[0].kind|lower }}" width="{{ p.images[0].w }}" height="{{ p.images[0].h }}" fetchpriority="high"><span class="kind">{{ p.images[0].kind }}</span></div>
+      {% if p.images|length > 1 %}
+      <div class="thumbs" aria-label="Product images">
+        {% for im in p.images %}<button type="button" data-src="{{ im.lg }}" data-kind="{{ im.kind }}"{% if loop.first %} aria-current="true"{% endif %} aria-label="Image {{ loop.index }}: {{ im.kind }}"><img src="{{ im.sm }}" alt="" loading="lazy"></button>{% endfor %}
+      </div>{% endif %}
+    </div>
+
+    <div class="info">
+      <span class="eyebrow">{{ cat.name }}{% if p.collectionName %} · {{ p.collectionName }}{% endif %}</span>
+      <h1>{{ p.name }}</h1>
+      <p class="desc">{{ val(p.summary) }}</p>
+      <table class="spec">
+        {% for label, v in specs %}<tr><th scope="row">{{ label }}</th><td>{{ val(v) }}</td></tr>{% endfor %}
+      </table>
+      <div class="chips" aria-label="Colours">
+        {% for name, hex in p.colorChips %}<span class="chip"><i style="background:{{ hex }}"></i>{{ name }}</span>{% endfor %}
+        <span class="note">Other colourways on request</span>
+      </div>
+      <div class="pdp-actions">
+        <a class="btn btn-primary" href="/contact.html?product={{ p.id }}&amp;intent=quote">Request a quote</a>
+        <a class="btn btn-outline" href="/contact.html?product={{ p.id }}&amp;intent=sample">Request a sample</a>
+      </div>
+      <div class="pdp-sub">
+        <button type="button" data-add="{{ p.id }}" data-label aria-pressed="false">Add to quote list</button>
+        <button type="button" data-print>Download spec sheet (PDF)</button>
+        <a href="/contact.html?product={{ p.id }}&amp;intent=customisation">Enquire about customisation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="assure">
+    <div><b>Samples</b>In this design or your colourway</div>
+    <div><b>Customisable</b>Colour, size, fabric and finish</div>
+    <div><b>Private label</b>Your labels, tags and packaging</div>
+    <div><b>Export</b>Documentation and shipping coordinated</div>
+  </div>
+
+  <section class="tabs" data-tabs aria-label="Product information">
+    <div role="tablist">
+      {% for t in tabs %}<button role="tab" type="button" id="tab-{{ t.key }}" aria-controls="panel-{{ t.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ t.label }}</button>{% endfor %}
+    </div>
+    {% for t in tabs %}
+    <div class="tabpanel" role="tabpanel" id="panel-{{ t.key }}" aria-labelledby="tab-{{ t.key }}">
+      <div>
+        <h2>{{ t.label }}</h2>
+        {% if t.intro %}<p class="muted">{{ val(t.intro) }}</p>{% endif %}
+        {% if t.bullets %}<ul>{% for b in t.bullets %}<li>{{ val(b) }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div>
+        {% if t.terms %}<dl class="terms">{% for label, v in t.terms %}<div><dt>{{ label }}</dt><dd>{{ val(v) }}</dd></div>{% endfor %}</dl>{% endif %}
+        {% if t.details %}<div class="details-row">{% for im in t.details %}<figure><img src="{{ im.sm }}" alt="{{ im.caption }}" loading="lazy"><figcaption>{{ im.caption }}</figcaption></figure>{% endfor %}</div>{% endif %}
+        {% if t.note %}<p class="note" style="margin-top:14px">{{ t.note }}</p>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="related section" aria-labelledby="rel-h">
+    <div class="sec-head"><h2 id="rel-h">{{ rel_title }}</h2><a class="link" href="{{ rel_link[0] }}">{{ rel_link[1] }}</a></div>
+    <div class="grid">{% for r in related %}{{ card(r) }}{% endfor %}</div>
+  </section>
+</div>
+{{ band("Looking to develop a custom range?", "Tell us about the designs, materials, sizes and private-label requirements you have in mind. We will come back with options and samples.", "Start an enquiry", "/contact.html?product=" ~ p.id ~ "&intent=customisation", band_img) }}
+{% endblock %}

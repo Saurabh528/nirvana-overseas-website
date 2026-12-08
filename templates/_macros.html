@@ -1,0 +1,22 @@
+{% macro card(p, lazy=True) -%}
+<article class="card reveal" data-id="{{ p.id }}" data-cat="{{ p.categorySlug }}" data-coll="{{ p.collection }}"
+  data-tech="{{ p.techniques|join('|') }}" data-colors="{{ p.colors|join('|') }}"
+  data-q="{{ (p.name ~ ' ' ~ p.ref ~ ' ' ~ p.visual ~ ' ' ~ (p.spec or '') ~ ' ' ~ p.category)|lower }}">
+  <div class="ph"><img src="{{ p.images[0].sm }}" alt="{{ p.name }}" width="{{ p.images[0].w }}" height="{{ p.images[0].h }}"{% if lazy %} loading="lazy"{% endif %} decoding="async"></div>
+  <button class="add" type="button" data-add="{{ p.id }}" aria-pressed="false" aria-label="Add {{ p.name }} to quote list"></button>
+  <h3><a href="/product/{{ p.id }}.html">{{ p.name }}</a></h3>
+  <div class="meta"><span>{{ p.category }}</span><span>{{ p.ref }}</span></div>
+</article>
+{%- endmacro %}
+
+{% macro band(title, text, cta="Request a quote", href="/contact.html", image=None) -%}
+<section class="band{% if image %} img-band{% endif %}">
+  <div class="wrap">
+    {% if image %}<div class="img"><img src="{{ image }}" alt="" loading="lazy"></div><div class="txt">{% else %}<div>{% endif %}
+      <h2>{{ title }}</h2>
+      <p>{{ text }}</p>
+      {% if image %}<a class="btn btn-primary" href="{{ href }}">{{ cta }}</a></div>{% else %}</div>
+    <div class="btn-row"><a class="btn btn-light" href="{{ href }}">{{ cta }}</a></div>{% endif %}
+  </div>
+</section>
+{%- endmacro %}

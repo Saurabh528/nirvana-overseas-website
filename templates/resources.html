@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Resources</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow">Resources for buyers</span>
+    <h1>Answers before you <em>ask.</em></h1>
+    <p class="lead">How ordering works with us, what to include in a brief, and where to find specifications.</p>
+  </header>
+</div>
+
+<section class="section tight">
+  <div class="wrap split" style="align-items:start">
+    <div class="faq reveal">
+      <h2 style="margin-bottom:18px">Buyer FAQ</h2>
+      <details open><summary>What is your minimum order quantity?</summary><p>It depends on the product and how much it is customised. Our recycled cotton kitchen towels start at 500 sets per design. For other products, the MOQ is stated in your quotation; ask us for it on any product page.</p></details>
+      <details><summary>Can I get samples?</summary><p>Yes. Request a sample from any product page, in the catalogue colourway or yours. We confirm sample cost and timing when you ask.</p></details>
+      <details><summary>What are your lead times?</summary><p>Kitchen towels: 60 days on board after order confirmation. Other products are confirmed with your quotation, once the sample and quantities are agreed.</p></details>
+      <details><summary>Can you develop products to my design?</summary><p>Yes. Most of our work is developed to a buyer's brief: send references, colours, sizes and a target price.</p></details>
+      <details><summary>Do you offer private label?</summary><p>Yes: your labels, swing tags, bands and packaging, and designs kept to your range.</p></details>
+      <details><summary>How do you quote?</summary><p>Kitchen towels are quoted FOB Mumbai, per set. Other products are quoted per order with price basis, MOQ and lead time stated.</p></details>
+      <details><summary>What are your payment terms?</summary><p><span class="ph-tag"></span>State your standard payment terms here (e.g. deposit and balance against documents).</p></details>
+    </div>
+    <div class="reveal">
+      <h2 style="margin-bottom:18px">How to brief us</h2>
+      <ol class="steps">
+        <li><b>The product</b> and any reference images or catalogue codes.</li>
+        <li><b>Quantities</b> per design and colourway.</li>
+        <li><b>Size, fabric and finish</b> requirements, or "as catalogue".</li>
+        <li><b>Branding:</b> labels, tags and packaging.</li>
+        <li><b>Target price</b> and price basis (e.g. FOB).</li>
+        <li><b>Delivery window</b> and destination port.</li>
+      </ol>
+      <h2 style="margin:44px 0 14px">Spec sheets</h2>
+      <p class="muted">Every product page has a <b>Download spec sheet</b> button: a printable summary with image, composition, size, customisation and buying terms, ready to share with your team.</p>
+      <a class="btn btn-outline" href="/products.html">Browse products</a>
+    </div>
+  </div>
+</section>
+{{ band("Still have a question?", "Write to us and we will reply within one working day.", "Contact us") }}
+{% endblock %}

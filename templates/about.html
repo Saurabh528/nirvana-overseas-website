@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About us</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow">About us</span>
+    <h1>Home textiles from Noida, made <em>with buyers in mind.</em></h1>
+    <p class="lead">Nirvana Overseas develops, manufactures and sources home textiles for retailers, brands, importers and hospitality groups. We combine our own production in Noida with a network of partner manufacturers across India.</p>
+  </header>
+</div>
+
+<section class="section tight">
+  <div class="wrap split">
+    <div class="img reveal"><img src="{{ img_a }}" alt="Embroidered cushion in a heritage interior" loading="lazy"></div>
+    <div class="reveal prose">
+      <span class="eyebrow">Our story</span>
+      <h2 style="margin-top:0">Three decades in production. A company built on them.</h2>
+      <p>Our founder's journey began in Varanasi. After 25 years at one of India's established textile houses, working across production from loom to final shipment, he founded Nirvana Overseas in 2016 to build home textiles on his own terms.</p>
+      <p>Today the business covers product development, production and export coordination for cushion covers, kitchen and table linen, bedding and coordinated ranges, from our facility in Noida.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">At a glance</span><h2>The facts.</h2></div></div>
+    <div class="rows reveal">
+      <div class="row"><h3>Founded</h3><p>2016, Noida (Delhi NCR), India.</p></div>
+      <div class="row"><h3>Experience</h3><p>Our founder brings 35 years in textile production.</p></div>
+      <div class="row"><h3>Facility</h3><p>Our own 4,000 sq. ft. facility at B-79, Sector-64, Noida, plus partner manufacturers in India for specialist processes.</p></div>
+      <div class="row"><h3>What we make</h3><p>{% for c in categories %}{{ c.name }}{{ ", " if not loop.last }}{% endfor %}, and products developed to order.</p></div>
+      <div class="row"><h3>Who we serve</h3><p>Retail chains, home décor and lifestyle brands, wholesalers and importers, hospitality groups and private-label businesses.</p></div>
+      <div class="row"><h3>Clients &amp; markets</h3><div><p>More than 25 international clients.</p><div class="ph-box">Add the markets you ship to and, with permission, client names or logos.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">How we work</span><h2>What you can expect from us.</h2></div></div>
+    <div class="numbered reveal" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div><h3>Clear quotations</h3><p>MOQ, price basis and lead time stated up front, so you can plan.</p></div>
+      <div><h3>Samples before bulk</h3><p>Production starts against a sample you have approved.</p></div>
+      <div><h3>Hand-finished, checked</h3><p>Every piece inspected for stitching, measurements and finish before packing.</p></div>
+      <div><h3>New designs each season</h3><p>A studio that develops fresh collections, and adapts them to your brief.</p></div>
+    </div>
+  </div>
+</section>
+{{ band("Visit, call or send a brief.", "Talk to us about your next range, or arrange a visit to our Noida facility.", "Contact us") }}
+{% endblock %}

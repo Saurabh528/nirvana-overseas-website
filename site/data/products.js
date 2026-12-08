@@ -10,6 +10,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton slub cushion densely embroidered with an ornate damask of rust, sage and taupe florals, blanket-stitched edge",
   "spec": "100% cotton slub fabric dyed cushion cover with blanket stitched embroidery work with hand work, bottom zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -20,11 +26,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-01-sm.webp",
-    "lg": "assets/products/2408-01-lg.webp",
+    "sm": "/assets/products/2408-01-sm.webp",
+    "lg": "/assets/products/2408-01-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -38,20 +45,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton slub cushion with a cross-shaped panel of brown and rust floral lattice embroidery, blanket-stitched border",
   "spec": "100% cotton slub fabric dyed cushion cover with blanket stitched embroidery work with hand work, bottom zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
    "Red & Rust",
+   "Brown & Charcoal",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/2408-02-sm.webp",
-    "lg": "assets/products/2408-02-lg.webp",
+    "sm": "/assets/products/2408-02-sm.webp",
+    "lg": "/assets/products/2408-02-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -65,23 +80,29 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "watercolour floral digital print on cotton slub with raised peach, blush and white yarn-embroidered dahlias and French-knot centres",
   "spec": "100% cotton slub fabric dyed & digital printed cushion cover with fancy yarn embroidery & handwork",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
    "Digital print"
   ],
   "colors": [
-   "Red & Rust",
    "Pink & Lilac",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/2408-03-sm.webp",
-    "lg": "assets/products/2408-03-lg.webp",
+    "sm": "/assets/products/2408-03-sm.webp",
+    "lg": "/assets/products/2408-03-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -95,6 +116,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "rectangular ecru chambray lumbar cushion with rust and sage blanket-stitched florals and handwork, stitched edge",
   "spec": "100% cotton chambray woven fabric cushion cover with blanket stitched embroidery work with hand work, bottom zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Handwoven"
@@ -105,11 +132,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-04-sm.webp",
-    "lg": "assets/products/2408-04-lg.webp",
+    "sm": "/assets/products/2408-04-sm.webp",
+    "lg": "/assets/products/2408-04-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -123,6 +151,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "cream cotton duck cushion with a printed tree-of-life motif in sage and butter yellow, dori cord outlines and pearl bead handwork, green pom-pom trim",
   "spec": "100% cotton duck fabric dyed with digital printed cushion cover with dori work and hand work, bottom zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
@@ -136,11 +170,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-05-sm.webp",
-    "lg": "assets/products/2408-05-lg.webp",
+    "sm": "/assets/products/2408-05-sm.webp",
+    "lg": "/assets/products/2408-05-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -154,6 +189,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "vivid teal, rust and ochre botanical digital print with large raised rust and gold yarn-embroidered flowers and white knot centres",
   "spec": "100% cotton slub fabric dyed & digital printed cushion cover with fancy yarn embroidery & handwork",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
@@ -167,11 +208,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-06-sm.webp",
-    "lg": "assets/products/2408-06-lg.webp",
+    "sm": "/assets/products/2408-06-sm.webp",
+    "lg": "/assets/products/2408-06-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -185,6 +227,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "cream cotton duck cushion with a concentric medallion in taupe, grey and sage chain-stitch embroidery, mint fringe edge",
   "spec": "100% cotton duck fabric dyed with digital printed cushion cover with chain stitched embroidery and hand work, bottom zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
@@ -196,11 +244,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-07-sm.webp",
-    "lg": "assets/products/2408-07-lg.webp",
+    "sm": "/assets/products/2408-07-sm.webp",
+    "lg": "/assets/products/2408-07-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -214,6 +263,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cotton duck cushion with indigo and sky-blue carnation sprigs inside scalloped arches, fancy thread embroidery",
   "spec": "100% cotton duck fabric dyed & digital printed cushion cover with fancy thread embroidery and zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -224,11 +279,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2408-08-sm.webp",
-    "lg": "assets/products/dnr2408-08-lg.webp",
+    "sm": "/assets/products/dnr2408-08-sm.webp",
+    "lg": "/assets/products/dnr2408-08-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -242,6 +298,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "cream cotton duck cushion with a scalloped fan-palm print in teal and slate overstitched with fancy thread embroidery",
   "spec": "100% cotton duck fabric dyed & digital printed cushion cover with fancy thread embroidery and zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -252,11 +314,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-09-sm.webp",
-    "lg": "assets/products/2408-09-lg.webp",
+    "sm": "/assets/products/2408-09-sm.webp",
+    "lg": "/assets/products/2408-09-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -270,6 +333,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "soft watercolour print covered in raised rust, mustard and olive yarn-embroidered dahlias with pearl and French-knot centres",
   "spec": "100% cotton duck fabric dyed & digital printed cushion cover with fancy yarn embroidery & handwork",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
@@ -283,11 +352,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2408-10-sm.webp",
-    "lg": "assets/products/2408-10-lg.webp",
+    "sm": "/assets/products/2408-10-sm.webp",
+    "lg": "/assets/products/2408-10-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -301,6 +371,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cotton duck with a pink, violet and orange watercolour wildflower print and raised mustard yarn-embroidered sunflowers with pearl centres",
   "spec": "100% cotton duck fabric dyed & digital printed cushion cover with fancy yarn embroidery & handwork",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
@@ -308,18 +384,18 @@ window.PRODUCTS = [
    "Digital print"
   ],
   "colors": [
-   "Red & Rust",
    "Gold & Mustard",
    "Pink & Lilac",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/2408-11-sm.webp",
-    "lg": "assets/products/2408-11-lg.webp",
+    "sm": "/assets/products/2408-11-sm.webp",
+    "lg": "/assets/products/2408-11-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -333,6 +409,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "set of three solid gauze-linen cushions in rust, ivory and denim blue, each with crochet pom-pom lace at the corners",
   "spec": "Outer 100% gauze linen fabric dyed & inner lining 100% cotton voile pom pom crochet lace attached at 4 corners with concealed zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops"
   ],
@@ -343,11 +425,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2503-cc01-sm.webp",
-    "lg": "assets/products/2503-cc01-lg.webp",
+    "sm": "/assets/products/2503-cc01-sm.webp",
+    "lg": "/assets/products/2503-cc01-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -361,6 +444,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "oatmeal cotton slub cushion with appliqued fringed ginkgo leaves in ochre and brown bead-dot embroidery",
   "spec": "Front cotton slub with flower embroidery & beadwork back cotton duck with normal zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
@@ -368,15 +457,17 @@ window.PRODUCTS = [
   ],
   "colors": [
    "Gold & Mustard",
+   "Brown & Charcoal",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/2503-cc02-sm.webp",
-    "lg": "assets/products/2503-cc02-lg.webp",
+    "sm": "/assets/products/2503-cc02-sm.webp",
+    "lg": "/assets/products/2503-cc02-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -390,6 +481,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cotton slub cushion with vertical green chain-stitch vines and plush woollen loop flowers (shown in blush pink and sky blue), cotton velvet back",
   "spec": "Front cotton slub with woollen flower embroidery back cotton velvet & normal zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
@@ -403,25 +500,28 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/2503-cc03_a-sm.webp",
-    "lg": "assets/products/2503-cc03_a-lg.webp",
+    "sm": "/assets/products/2503-cc03_a-sm.webp",
+    "lg": "/assets/products/2503-cc03_a-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    },
    {
-    "sm": "assets/products/2503-cc03_b-sm.webp",
-    "lg": "assets/products/2503-cc03_b-lg.webp",
+    "sm": "/assets/products/2503-cc03_b-sm.webp",
+    "lg": "/assets/products/2503-cc03_b-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    },
    {
-    "sm": "assets/products/2503-cc03_c-sm.webp",
-    "lg": "assets/products/2503-cc03_c-lg.webp",
+    "sm": "/assets/products/2503-cc03_c-sm.webp",
+    "lg": "/assets/products/2503-cc03_c-lg.webp",
     "w": 1102,
     "h": 1600,
-    "styled": false
+    "styled": false,
+    "kind": "Product photo"
    }
   ]
  },
@@ -435,6 +535,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "blush pink and white woven diamond pattern cotton cushion with two vertical cream fringe bands and tufted knots",
   "spec": "100% cotton fabric dyed cushion with fringes work/hand work with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -445,11 +551,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-01-sm.webp",
-    "lg": "assets/products/dnr2406-01-lg.webp",
+    "sm": "/assets/products/dnr2406-01-sm.webp",
+    "lg": "/assets/products/dnr2406-01-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -463,6 +570,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "natural woven cotton cushion with a white diagonal lattice and raised cream tufted pebbles",
   "spec": "100% cotton woven cushion with handwork",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -472,11 +585,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-02-sm.webp",
-    "lg": "assets/products/dnr2406-02-lg.webp",
+    "sm": "/assets/products/dnr2406-02-sm.webp",
+    "lg": "/assets/products/dnr2406-02-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -490,6 +604,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton cushion with a taupe sea-fan coral tree in embroidery and sequins",
   "spec": "100% cotton dyed cushion with tree embroidery & sequin work",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
@@ -500,11 +620,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-03-sm.webp",
-    "lg": "assets/products/dnr2406-03-lg.webp",
+    "sm": "/assets/products/dnr2406-03-sm.webp",
+    "lg": "/assets/products/dnr2406-03-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -518,20 +639,26 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "textured grey and white looped shag matty cotton cushion with soft tufted circles",
   "spec": "100% cotton matty cushion with hand work with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-04-sm.webp",
-    "lg": "assets/products/dnr2406-04-lg.webp",
+    "sm": "/assets/products/dnr2406-04-sm.webp",
+    "lg": "/assets/products/dnr2406-04-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -545,6 +672,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "tomato-red cotton cushion with a large white chain-stitch snowflake and bead work",
   "spec": "100% cotton fabric dyed cushion with chainstitch embroidery & bead work",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
@@ -555,11 +688,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-05-sm.webp",
-    "lg": "assets/products/dnr2406-05-lg.webp",
+    "sm": "/assets/products/dnr2406-05-sm.webp",
+    "lg": "/assets/products/dnr2406-05-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -573,6 +707,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cotton cushion printed with autumn leaves in green, rust and gold, accented with bead work",
   "spec": "100% cotton fabric dyed cushion with print and beadwork, with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Beadwork & sequins",
    "Digital print"
@@ -585,11 +725,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-06-sm.webp",
-    "lg": "assets/products/dnr2406-06-lg.webp",
+    "sm": "/assets/products/dnr2406-06-sm.webp",
+    "lg": "/assets/products/dnr2406-06-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -603,6 +744,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "caramel and cream looped shag matty cotton cushion with cream tufted circles",
   "spec": "100% cotton matty cushion handwork with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops"
   ],
@@ -612,11 +759,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-07-sm.webp",
-    "lg": "assets/products/dnr2406-07-lg.webp",
+    "sm": "/assets/products/dnr2406-07-sm.webp",
+    "lg": "/assets/products/dnr2406-07-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -630,6 +778,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "red slub cotton cushion with white chain-stitch and bead lettering 'Tis the Season to be Jolly' and small trees",
   "spec": "100% cotton slub fabric dyed cushion with chain stitch & bead work and zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
@@ -640,11 +794,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-08-sm.webp",
-    "lg": "assets/products/dnr2406-08-lg.webp",
+    "sm": "/assets/products/dnr2406-08-sm.webp",
+    "lg": "/assets/products/dnr2406-08-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -658,6 +813,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton cushion with concentric diamond rows of bead and thread embroidery",
   "spec": "100% cotton fabric dyed cushion with print & beadwork with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
@@ -668,11 +829,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-09-sm.webp",
-    "lg": "assets/products/dnr2406-09-lg.webp",
+    "sm": "/assets/products/dnr2406-09-sm.webp",
+    "lg": "/assets/products/dnr2406-09-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -686,6 +848,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "natural chambray cushion with a white and silver looped-ribbon Christmas tree embroidery",
   "spec": "100% cotton chambray woven cushion with xmas tree embroidery, with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
@@ -696,11 +864,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-10-sm.webp",
-    "lg": "assets/products/dnr2406-10-lg.webp",
+    "sm": "/assets/products/dnr2406-10-sm.webp",
+    "lg": "/assets/products/dnr2406-10-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -714,6 +883,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cotton cushion with a dense ochre and olive crewel-style damask embroidery",
   "spec": "100% cotton fabric dyed cushion with embroidery & handwork, with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -724,11 +899,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-11-sm.webp",
-    "lg": "assets/products/dnr2406-11-lg.webp",
+    "sm": "/assets/products/dnr2406-11-sm.webp",
+    "lg": "/assets/products/dnr2406-11-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -742,22 +918,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "lilac-grey cotton cushion with swirling cream stripes and large embroidered cream and grey bloom medallions",
   "spec": "100% cotton fabric dyed cushion with print and embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
   ],
   "colors": [
-   "Red & Rust",
    "Pink & Lilac",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-12-sm.webp",
-    "lg": "assets/products/dnr2406-12-lg.webp",
+    "sm": "/assets/products/dnr2406-12-sm.webp",
+    "lg": "/assets/products/dnr2406-12-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -771,21 +953,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "natural cotton cushion with cornflower-blue embroidered flower sprigs",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-13-sm.webp",
-    "lg": "assets/products/dnr2406-13-lg.webp",
+    "sm": "/assets/products/dnr2406-13-sm.webp",
+    "lg": "/assets/products/dnr2406-13-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -799,6 +987,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton cushion with a suzani-style medallion print in brick red and mustard, overlaid with embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -810,11 +1004,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-14-sm.webp",
-    "lg": "assets/products/dnr2406-14-lg.webp",
+    "sm": "/assets/products/dnr2406-14-sm.webp",
+    "lg": "/assets/products/dnr2406-14-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -828,6 +1023,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "indigo printed cotton cushion with white leaves and dandelion seed-head embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -838,11 +1039,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-15-sm.webp",
-    "lg": "assets/products/dnr2406-15-lg.webp",
+    "sm": "/assets/products/dnr2406-15-sm.webp",
+    "lg": "/assets/products/dnr2406-15-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -856,6 +1058,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton cushion with a chain-stitched wreath of red, blue and mustard wildflowers",
   "spec": "100% cotton fabric dyed cushion with chain stitched embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -867,11 +1075,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-16-sm.webp",
-    "lg": "assets/products/dnr2406-16-lg.webp",
+    "sm": "/assets/products/dnr2406-16-sm.webp",
+    "lg": "/assets/products/dnr2406-16-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -885,6 +1094,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "slate-blue printed cotton cushion with cream crosshatched bands and kantha running-stitch embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -895,11 +1110,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-17-sm.webp",
-    "lg": "assets/products/dnr2406-17-lg.webp",
+    "sm": "/assets/products/dnr2406-17-sm.webp",
+    "lg": "/assets/products/dnr2406-17-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -913,6 +1129,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ivory cotton cushion with flowing waves of multicolour printed and embroidered stripes in navy, rust, mint, mustard and pink",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -920,17 +1142,19 @@ window.PRODUCTS = [
   "colors": [
    "Blue",
    "Red & Rust",
+   "Green",
    "Gold & Mustard",
    "Pink & Lilac",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-18-sm.webp",
-    "lg": "assets/products/dnr2406-18-lg.webp",
+    "sm": "/assets/products/dnr2406-18-sm.webp",
+    "lg": "/assets/products/dnr2406-18-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -944,6 +1168,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "cream cotton/flex cushion with a blue ikat diamond lattice embroidery",
   "spec": "100% cotton/flex fabric cushion with embroidery work with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -953,11 +1183,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-19-sm.webp",
-    "lg": "assets/products/dnr2406-19-lg.webp",
+    "sm": "/assets/products/dnr2406-19-sm.webp",
+    "lg": "/assets/products/dnr2406-19-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -971,6 +1202,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "coral red cotton cushion with two chain-stitch embroidered snowmen in green scarves and white snowflakes",
   "spec": "100% cotton fabric dyed cushion with chain stitched embroidery work/hand work with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -981,11 +1218,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-20-sm.webp",
-    "lg": "assets/products/dnr2406-20-lg.webp",
+    "sm": "/assets/products/dnr2406-20-sm.webp",
+    "lg": "/assets/products/dnr2406-20-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -999,21 +1237,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "navy cotton cushion with white lace-like floral embroidery and textured knot centres",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-21-sm.webp",
-    "lg": "assets/products/dnr2406-21-lg.webp",
+    "sm": "/assets/products/dnr2406-21-sm.webp",
+    "lg": "/assets/products/dnr2406-21-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1027,22 +1271,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "natural cotton/flex cushion fully covered in champagne-silver bead embroidery",
   "spec": "100% cotton/flex fabric cushion with bead embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
   ],
   "colors": [
-   "Red & Rust",
    "Gold & Mustard",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-22-sm.webp",
-    "lg": "assets/products/dnr2406-22-lg.webp",
+    "sm": "/assets/products/dnr2406-22-sm.webp",
+    "lg": "/assets/products/dnr2406-22-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1056,6 +1306,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "natural cotton/flex cushion with dense pewter and silver bead embroidery in a soft diamond layout",
   "spec": "100% cotton/flex fabric cushion with bead embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
@@ -1065,11 +1321,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-23-sm.webp",
-    "lg": "assets/products/dnr2406-23-lg.webp",
+    "sm": "/assets/products/dnr2406-23-sm.webp",
+    "lg": "/assets/products/dnr2406-23-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1083,6 +1340,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "navy cotton cushion with a white tribal geometric totem embroidery",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -1092,11 +1355,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-24-sm.webp",
-    "lg": "assets/products/dnr2406-24-lg.webp",
+    "sm": "/assets/products/dnr2406-24-sm.webp",
+    "lg": "/assets/products/dnr2406-24-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1110,6 +1374,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "pale duck-egg blue cotton cushion with delicate blush and white damask floral embroidery",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -1120,11 +1390,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-25-sm.webp",
-    "lg": "assets/products/dnr2406-25-lg.webp",
+    "sm": "/assets/products/dnr2406-25-sm.webp",
+    "lg": "/assets/products/dnr2406-25-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1138,21 +1409,27 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "denim blue cotton lumbar cushion with white embroidered meadow flowers",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-26-sm.webp",
-    "lg": "assets/products/dnr2406-26-lg.webp",
+    "sm": "/assets/products/dnr2406-26-sm.webp",
+    "lg": "/assets/products/dnr2406-26-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1166,6 +1443,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "ivory cotton lumbar cushion with printed indigo feathers overstitched with embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -1176,11 +1459,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-27-sm.webp",
-    "lg": "assets/products/dnr2406-27-lg.webp",
+    "sm": "/assets/products/dnr2406-27-sm.webp",
+    "lg": "/assets/products/dnr2406-27-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1194,21 +1478,27 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "ivory cotton lumbar cushion with an indigo cord-embroidered tribal geometric band",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-28-sm.webp",
-    "lg": "assets/products/dnr2406-28-lg.webp",
+    "sm": "/assets/products/dnr2406-28-sm.webp",
+    "lg": "/assets/products/dnr2406-28-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1222,6 +1512,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "oatmeal cotton slub lumbar cushion with rust embroidered 'Give Thanks' script",
   "spec": "100% cotton slub fabric cushion embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -1231,11 +1527,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-29-sm.webp",
-    "lg": "assets/products/dnr2406-29-lg.webp",
+    "sm": "/assets/products/dnr2406-29-sm.webp",
+    "lg": "/assets/products/dnr2406-29-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1249,6 +1546,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "ivory cotton/flex lumbar cushion with gold and sage paisley vine embroidery",
   "spec": "100% cotton/flex fabric cushion embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
@@ -1259,11 +1562,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-30-sm.webp",
-    "lg": "assets/products/dnr2406-30-lg.webp",
+    "sm": "/assets/products/dnr2406-30-sm.webp",
+    "lg": "/assets/products/dnr2406-30-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1277,6 +1581,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "slate-blue printed lumbar cushion with cream crosshatched bands and kantha running stitch",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -1287,11 +1597,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-31-sm.webp",
-    "lg": "assets/products/dnr2406-31-lg.webp",
+    "sm": "/assets/products/dnr2406-31-sm.webp",
+    "lg": "/assets/products/dnr2406-31-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1305,6 +1616,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "cream cotton/flex lumbar cushion with yellow sunflower print and embroidery and rolled-fabric flower centres",
   "spec": "Cotton/flex fabric cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -1315,11 +1632,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-32-sm.webp",
-    "lg": "assets/products/dnr2406-32-lg.webp",
+    "sm": "/assets/products/dnr2406-32-sm.webp",
+    "lg": "/assets/products/dnr2406-32-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1333,6 +1651,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "blush and lilac printed lumbar with a large raised cream palm-frond embroidery",
   "spec": "100% cotton dyed fabric cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -1343,11 +1667,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-33-sm.webp",
-    "lg": "assets/products/dnr2406-33-lg.webp",
+    "sm": "/assets/products/dnr2406-33-sm.webp",
+    "lg": "/assets/products/dnr2406-33-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1361,6 +1686,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "cotton slub lumbar cushion with tufted arches in navy, coral, mustard, sage and sky blue",
   "spec": "100% cotton slub fabric cushion tufting work with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops"
   ],
@@ -1372,11 +1703,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-35-sm.webp",
-    "lg": "assets/products/dnr2406-35-lg.webp",
+    "sm": "/assets/products/dnr2406-35-sm.webp",
+    "lg": "/assets/products/dnr2406-35-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1390,23 +1722,30 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "ivory lumbar cushion with a printed and embroidered chevron in charcoal, blush and sage",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Pink & Lilac",
+   "Brown & Charcoal",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-36-sm.webp",
-    "lg": "assets/products/dnr2406-36-lg.webp",
+    "sm": "/assets/products/dnr2406-36-sm.webp",
+    "lg": "/assets/products/dnr2406-36-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1420,6 +1759,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "ivory cotton lumbar cushion with blue Jacobean floral print and embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -1430,11 +1775,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-37-sm.webp",
-    "lg": "assets/products/dnr2406-37-lg.webp",
+    "sm": "/assets/products/dnr2406-37-sm.webp",
+    "lg": "/assets/products/dnr2406-37-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1448,20 +1794,26 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "soft grey cotton lumbar cushion with white floral embroidered borders",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-38-sm.webp",
-    "lg": "assets/products/dnr2406-38-lg.webp",
+    "sm": "/assets/products/dnr2406-38-sm.webp",
+    "lg": "/assets/products/dnr2406-38-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1475,22 +1827,28 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "natural linen-look lumbar cushion with cream embroidered daisies and gold sequin rosette centres",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
   ],
   "colors": [
-   "Red & Rust",
    "Gold & Mustard",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-39-sm.webp",
-    "lg": "assets/products/dnr2406-39-lg.webp",
+    "sm": "/assets/products/dnr2406-39-sm.webp",
+    "lg": "/assets/products/dnr2406-39-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1504,23 +1862,29 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "cream lumbar cushion with a kilim-inspired medallion in blue, sage and grey print and embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-40-sm.webp",
-    "lg": "assets/products/dnr2406-40-lg.webp",
+    "sm": "/assets/products/dnr2406-40-sm.webp",
+    "lg": "/assets/products/dnr2406-40-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1534,6 +1898,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "ivory cotton lumbar cushion with tonal tribal bead and thread embroidery",
   "spec": "100% cotton fabric dyed cushion with embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
@@ -1543,11 +1913,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-41-sm.webp",
-    "lg": "assets/products/dnr2406-41-lg.webp",
+    "sm": "/assets/products/dnr2406-41-sm.webp",
+    "lg": "/assets/products/dnr2406-41-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1561,6 +1932,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "lumbar cushion with printed stripes in mustard, sage and cream and raised golden floral embroidery",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Digital print"
@@ -1572,11 +1949,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-42-sm.webp",
-    "lg": "assets/products/dnr2406-42-lg.webp",
+    "sm": "/assets/products/dnr2406-42-sm.webp",
+    "lg": "/assets/products/dnr2406-42-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1590,6 +1968,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "cream lumbar cushion with crewel-style pomegranates, pink buds, green vines and blue birds",
   "spec": "100% cotton fabric dyed cushion with embroidery & zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops"
@@ -1602,11 +1986,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-43-sm.webp",
-    "lg": "assets/products/dnr2406-43-lg.webp",
+    "sm": "/assets/products/dnr2406-43-sm.webp",
+    "lg": "/assets/products/dnr2406-43-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1620,20 +2005,26 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "pale grey lumbar cushion with white vine embroidered border",
   "spec": "100% cotton fabric dyed cushion with embroidery & zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-44-sm.webp",
-    "lg": "assets/products/dnr2406-44-lg.webp",
+    "sm": "/assets/products/dnr2406-44-sm.webp",
+    "lg": "/assets/products/dnr2406-44-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1647,6 +2038,12 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "navy and white woven diamond lumbar cushion with two cream fringe bands",
   "spec": "100% cotton fabric dyed cushion with print & embroidery with zipper",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
@@ -1659,11 +2056,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/dnr2406-45-sm.webp",
-    "lg": "assets/products/dnr2406-45-lg.webp",
+    "sm": "/assets/products/dnr2406-45-sm.webp",
+    "lg": "/assets/products/dnr2406-45-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1677,21 +2075,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with denim and sky-blue textured stripes and corner tassels",
   "spec": "100% cotton; Woven cushion cover with tassels at corner, back cotton duck",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-01-sm.webp",
-    "lg": "assets/products/cc-2503-01-lg.webp",
+    "sm": "/assets/products/cc-2503-01-sm.webp",
+    "lg": "/assets/products/cc-2503-01-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1705,6 +2109,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven natural cotton cushion with a central grey diamond band and corner tassels",
   "spec": "100% cotton; Woven cushion cover with tassels at corner, back cotton duck",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
@@ -1713,11 +2123,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-02-sm.webp",
-    "lg": "assets/products/cc-2503-02-lg.webp",
+    "sm": "/assets/products/cc-2503-02-sm.webp",
+    "lg": "/assets/products/cc-2503-02-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1731,6 +2142,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with mustard stripes, cream bobble texture and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -1741,11 +2158,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-03-sm.webp",
-    "lg": "assets/products/cc-2503-03-lg.webp",
+    "sm": "/assets/products/cc-2503-03-sm.webp",
+    "lg": "/assets/products/cc-2503-03-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1759,21 +2177,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with indigo and blue textured stripes and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
   "colors": [
    "Blue",
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-04-sm.webp",
-    "lg": "assets/products/cc-2503-04-lg.webp",
+    "sm": "/assets/products/cc-2503-04-sm.webp",
+    "lg": "/assets/products/cc-2503-04-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1787,6 +2211,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with navy dotted and chevron stripes and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
@@ -1796,11 +2226,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-05-sm.webp",
-    "lg": "assets/products/cc-2503-05-lg.webp",
+    "sm": "/assets/products/cc-2503-05-sm.webp",
+    "lg": "/assets/products/cc-2503-05-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1814,6 +2245,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with a central blue diamond-weave panel and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
@@ -1823,11 +2260,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-06-sm.webp",
-    "lg": "assets/products/cc-2503-06-lg.webp",
+    "sm": "/assets/products/cc-2503-06-sm.webp",
+    "lg": "/assets/products/cc-2503-06-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1841,6 +2279,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with horizontal taupe chevron and diamond bands and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
@@ -1849,11 +2293,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-07-sm.webp",
-    "lg": "assets/products/cc-2503-07-lg.webp",
+    "sm": "/assets/products/cc-2503-07-sm.webp",
+    "lg": "/assets/products/cc-2503-07-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1867,6 +2312,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with indigo wave and stripe weave and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
@@ -1876,11 +2327,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-08-sm.webp",
-    "lg": "assets/products/cc-2503-08-lg.webp",
+    "sm": "/assets/products/cc-2503-08-sm.webp",
+    "lg": "/assets/products/cc-2503-08-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1894,6 +2346,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven cotton cushion with a navy central band and a raised cream bobble cross motif, corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -1904,11 +2362,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-09-sm.webp",
-    "lg": "assets/products/cc-2503-09-lg.webp",
+    "sm": "/assets/products/cc-2503-09-sm.webp",
+    "lg": "/assets/products/cc-2503-09-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1922,6 +2381,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven natural cotton cushion with sand and cream stripes and bobble rows, corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -1931,11 +2396,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-10-sm.webp",
-    "lg": "assets/products/cc-2503-10-lg.webp",
+    "sm": "/assets/products/cc-2503-10-sm.webp",
+    "lg": "/assets/products/cc-2503-10-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1949,20 +2415,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with charcoal and mustard check stripes and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Handwoven"
   ],
   "colors": [
    "Gold & Mustard",
+   "Brown & Charcoal",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-11-sm.webp",
-    "lg": "assets/products/cc-2503-11-lg.webp",
+    "sm": "/assets/products/cc-2503-11-sm.webp",
+    "lg": "/assets/products/cc-2503-11-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -1976,6 +2450,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven sky-blue cotton cushion with a raised cream bobble diamond and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -1986,11 +2466,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-12-sm.webp",
-    "lg": "assets/products/cc-2503-12-lg.webp",
+    "sm": "/assets/products/cc-2503-12-sm.webp",
+    "lg": "/assets/products/cc-2503-12-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2004,6 +2485,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven mustard cotton cushion with a raised cream bobble diamond and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -2014,11 +2501,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-13-sm.webp",
-    "lg": "assets/products/cc-2503-13-lg.webp",
+    "sm": "/assets/products/cc-2503-13-sm.webp",
+    "lg": "/assets/products/cc-2503-13-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2032,6 +2520,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven aqua and cream ribbed cotton cushion with a raised bobble diamond and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
@@ -2042,11 +2536,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-14-sm.webp",
-    "lg": "assets/products/cc-2503-14-lg.webp",
+    "sm": "/assets/products/cc-2503-14-sm.webp",
+    "lg": "/assets/products/cc-2503-14-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2060,20 +2555,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "handwoven ivory cotton cushion with charcoal stripes, a raised cream bobble diamond and corner tassels",
   "spec": "Woven cushion cover with tassels at corner, back cotton duck; 100% cotton",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Tufting & loops",
    "Handwoven"
   ],
   "colors": [
+   "Brown & Charcoal",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/cc-2503-15-sm.webp",
-    "lg": "assets/products/cc-2503-15-lg.webp",
+    "sm": "/assets/products/cc-2503-15-sm.webp",
+    "lg": "/assets/products/cc-2503-15-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2087,22 +2590,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "plush white faux fur cushion with silver embroidered fir trees and snowflakes",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-01-sm.webp",
-    "lg": "assets/products/25001-01-lg.webp",
+    "sm": "/assets/products/25001-01-sm.webp",
+    "lg": "/assets/products/25001-01-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2116,21 +2625,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "plush white faux fur cushion with large silver embroidered snowflakes",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-02-sm.webp",
-    "lg": "assets/products/25001-02-lg.webp",
+    "sm": "/assets/products/25001-02-sm.webp",
+    "lg": "/assets/products/25001-02-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2144,22 +2659,28 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "white lumbar cushion with a forest of green chain-stitch, sequin and bead embroidered fir trees",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/24005-03-sm.webp",
-    "lg": "assets/products/24005-03-lg.webp",
+    "sm": "/assets/products/24005-03-sm.webp",
+    "lg": "/assets/products/24005-03-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2173,23 +2694,29 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cushion with a painterly printed stag wearing an antler wreath, flanked by sequin-embroidered fir trees",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
    "Digital print"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-04-sm.webp",
-    "lg": "assets/products/25001-04-lg.webp",
+    "sm": "/assets/products/25001-04-sm.webp",
+    "lg": "/assets/products/25001-04-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2203,22 +2730,28 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "white lumbar cushion with rows of green embroidered and sequinned little fir trees in snow",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-05-sm.webp",
-    "lg": "assets/products/25001-05-lg.webp",
+    "sm": "/assets/products/25001-05-sm.webp",
+    "lg": "/assets/products/25001-05-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2232,23 +2765,29 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cushion with a printed fawn in a misty winter forest and sequin-embroidered fir trees",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins",
    "Digital print"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-06-sm.webp",
-    "lg": "assets/products/25001-06-lg.webp",
+    "sm": "/assets/products/25001-06-sm.webp",
+    "lg": "/assets/products/25001-06-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2262,22 +2801,28 @@ window.PRODUCTS = [
   "format": "Lumbar",
   "visual": "plush white faux fur lumbar cushion with silver embroidered fir trees",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-07-sm.webp",
-    "lg": "assets/products/25001-07-lg.webp",
+    "sm": "/assets/products/25001-07-sm.webp",
+    "lg": "/assets/products/25001-07-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2291,6 +2836,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "ice-blue printed cushion with a snowman in a red knitted scarf, his body in raised white loop embroidery",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops",
@@ -2303,11 +2854,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/25001-08-sm.webp",
-    "lg": "assets/products/25001-08-lg.webp",
+    "sm": "/assets/products/25001-08-sm.webp",
+    "lg": "/assets/products/25001-08-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2321,6 +2873,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cushion with rows of sage and green stitched fir trees",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [],
   "colors": [
    "Green",
@@ -2328,11 +2886,12 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/25001-09-sm.webp",
-    "lg": "assets/products/25001-09-lg.webp",
+    "sm": "/assets/products/25001-09-sm.webp",
+    "lg": "/assets/products/25001-09-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2346,21 +2905,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cushion with large silver sequin and bead embroidered snowflakes",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-10-sm.webp",
-    "lg": "assets/products/25001-10-lg.webp",
+    "sm": "/assets/products/25001-10-sm.webp",
+    "lg": "/assets/products/25001-10-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2374,22 +2939,28 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white cushion with a dense forest of sage, green and copper embroidered and sequinned pines",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Beadwork & sequins"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-11-sm.webp",
-    "lg": "assets/products/25001-11-lg.webp",
+    "sm": "/assets/products/25001-11-sm.webp",
+    "lg": "/assets/products/25001-11-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2403,23 +2974,29 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "soft white cushion with sage embroidered snow-capped pines, cream bobble snow and gold star toppers",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Tufting & loops"
   ],
   "colors": [
-   "Red & Rust",
    "Green",
    "Gold & Mustard",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-12-sm.webp",
-    "lg": "assets/products/25001-12-lg.webp",
+    "sm": "/assets/products/25001-12-sm.webp",
+    "lg": "/assets/products/25001-12-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2433,21 +3010,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white faux fur cushion with silver embroidered leaping reindeer",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-13-sm.webp",
-    "lg": "assets/products/25001-13-lg.webp",
+    "sm": "/assets/products/25001-13-sm.webp",
+    "lg": "/assets/products/25001-13-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2461,21 +3044,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white faux fur cushion with a large silver embroidered stag among snowflakes and trees",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-14-sm.webp",
-    "lg": "assets/products/25001-14-lg.webp",
+    "sm": "/assets/products/25001-14-sm.webp",
+    "lg": "/assets/products/25001-14-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2489,21 +3078,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white plush cushion with a silver embroidered stag, snowflakes and frosted branches",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-15-sm.webp",
-    "lg": "assets/products/25001-15-lg.webp",
+    "sm": "/assets/products/25001-15-sm.webp",
+    "lg": "/assets/products/25001-15-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2517,21 +3112,27 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white plush cushion with a large silver and white embroidered snowflake",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
   ],
   "colors": [
-   "Red & Rust",
    "Neutral"
   ],
   "images": [
    {
-    "sm": "assets/products/25001-16-sm.webp",
-    "lg": "assets/products/25001-16-lg.webp",
+    "sm": "/assets/products/25001-16-sm.webp",
+    "lg": "/assets/products/25001-16-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
    }
   ]
  },
@@ -2545,6 +3146,12 @@ window.PRODUCTS = [
   "format": "Square",
   "visual": "white plush cushion with tonal white antler and snowflake embroidery and silver accents",
   "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
   "techniques": [
    "Hand embroidery",
    "Faux fur & plush"
@@ -2554,11 +3161,1748 @@ window.PRODUCTS = [
   ],
   "images": [
    {
-    "sm": "assets/products/25001-17-sm.webp",
-    "lg": "assets/products/25001-17-lg.webp",
+    "sm": "/assets/products/25001-17-sm.webp",
+    "lg": "/assets/products/25001-17-lg.webp",
     "w": 1280,
     "h": 1600,
-    "styled": true
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "nr-250225-01",
+  "ref": "NR-250225.01",
+  "name": "Winter Botanica Duvet Set",
+  "collection": "bedding-duvet-sets",
+  "collectionName": "Duvet Cover Sets",
+  "size": "140x200 + 70x90 cm",
+  "format": "Duvet set",
+  "visual": "forest-green cotton duvet cover and pillow case rotary printed with white winter botanicals: pine sprigs, holly leaves, berries and pine cones, solid natural back",
+  "spec": "100% cotton 20s x 20s, rotary printed front, solid back; duvet cover 140x200 cm with pillow case 70x90 cm",
+  "category": "Duvet cover set",
+  "categorySlug": "bedding",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Rotary print"
+  ],
+  "colors": [
+   "Green",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/nr-250225-01_a-sm.webp",
+    "lg": "/assets/products/nr-250225-01_a-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/nr-250225-01_b-sm.webp",
+    "lg": "/assets/products/nr-250225-01_b-lg.webp",
+    "w": 761,
+    "h": 727,
+    "styled": false,
+    "kind": "Product photo"
+   },
+   {
+    "sm": "/assets/products/nr-250225-01_c-sm.webp",
+    "lg": "/assets/products/nr-250225-01_c-lg.webp",
+    "w": 672,
+    "h": 729,
+    "styled": false,
+    "kind": "Product photo"
+   }
+  ]
+ },
+ {
+  "id": "nr-250225-02",
+  "ref": "NR-250225.02",
+  "name": "Orange Berry Meadow Duvet Set",
+  "collection": "bedding-duvet-sets",
+  "collectionName": "Duvet Cover Sets",
+  "size": "140x200 + 70x90 cm",
+  "format": "Duvet set",
+  "visual": "white cotton duvet cover and pillow case rotary printed with a ditsy meadow of orange berries and sage-green leaves, solid natural back",
+  "spec": "100% cotton 20s x 20s, rotary printed front, solid back; duvet cover 140x200 cm with pillow case 70x90 cm",
+  "category": "Duvet cover set",
+  "categorySlug": "bedding",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Rotary print"
+  ],
+  "colors": [
+   "Green",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/nr-250225-02_a-sm.webp",
+    "lg": "/assets/products/nr-250225-02_a-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/nr-250225-02_b-sm.webp",
+    "lg": "/assets/products/nr-250225-02_b-lg.webp",
+    "w": 660,
+    "h": 868,
+    "styled": false,
+    "kind": "Product photo"
+   },
+   {
+    "sm": "/assets/products/nr-250225-02_c-sm.webp",
+    "lg": "/assets/products/nr-250225-02_c-lg.webp",
+    "w": 1167,
+    "h": 1075,
+    "styled": false,
+    "kind": "Product photo"
+   }
+  ]
+ },
+ {
+  "id": "nr-250225-03",
+  "ref": "NR-250225.03",
+  "name": "Charcoal Pinstripe Duvet Set",
+  "collection": "bedding-duvet-sets",
+  "collectionName": "Duvet Cover Sets",
+  "size": "140x200 + 70x90 cm",
+  "format": "Duvet set",
+  "visual": "yarn-dyed charcoal and white pinstripe cotton duvet cover and pillow case, solid natural back",
+  "spec": "100% cotton; front in yarn-dyed pinstripe 2/30s x 10s, solid back in 20s x 20s; duvet cover 140x200 cm with pillow case 70x90 cm",
+  "category": "Duvet cover set",
+  "categorySlug": "bedding",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Yarn-dyed weave"
+  ],
+  "colors": [
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/nr-250225-03_a-sm.webp",
+    "lg": "/assets/products/nr-250225-03_a-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/nr-250225-03_b-sm.webp",
+    "lg": "/assets/products/nr-250225-03_b-lg.webp",
+    "w": 764,
+    "h": 819,
+    "styled": false,
+    "kind": "Product photo"
+   },
+   {
+    "sm": "/assets/products/nr-250225-03_c-sm.webp",
+    "lg": "/assets/products/nr-250225-03_c-lg.webp",
+    "w": 1173,
+    "h": 1053,
+    "styled": false,
+    "kind": "Product photo"
+   }
+  ]
+ },
+ {
+  "id": "nr-250225-04",
+  "ref": "NR-250225.04",
+  "name": "Brick Red Pinstripe Duvet Set",
+  "collection": "bedding-duvet-sets",
+  "collectionName": "Duvet Cover Sets",
+  "size": "140x200 + 70x90 cm",
+  "format": "Duvet set",
+  "visual": "yarn-dyed brick red and white fine pinstripe cotton duvet cover and pillow case with a soft rose tone, solid natural back",
+  "spec": "100% cotton; front in yarn-dyed pinstripe 2/30s x 10s, solid back in 20s x 20s; duvet cover 140x200 cm with pillow case 70x90 cm",
+  "category": "Duvet cover set",
+  "categorySlug": "bedding",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Yarn-dyed weave"
+  ],
+  "colors": [
+   "Red & Rust",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/nr-250225-04_a-sm.webp",
+    "lg": "/assets/products/nr-250225-04_a-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/nr-250225-04_b-sm.webp",
+    "lg": "/assets/products/nr-250225-04_b-lg.webp",
+    "w": 1189,
+    "h": 1419,
+    "styled": false,
+    "kind": "Product photo"
+   },
+   {
+    "sm": "/assets/products/nr-250225-04_c-sm.webp",
+    "lg": "/assets/products/nr-250225-04_c-lg.webp",
+    "w": 1178,
+    "h": 1291,
+    "styled": false,
+    "kind": "Product photo"
+   }
+  ]
+ },
+ {
+  "id": "2402-25",
+  "ref": "2402-25",
+  "name": "Emerald Herringbone Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three emerald green and white woven kitchen towels: a bold herringbone and waffle stripe, a gingham check and a striped towel with a solid band",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Green",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-25-sm.webp",
+    "lg": "/assets/products/2402-25-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-26",
+  "ref": "2402-26",
+  "name": "Cherry Red Herringbone Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three cherry red and white woven kitchen towels: a bold herringbone and waffle stripe, a gingham check and a fine stripe with a solid band",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Red & Rust",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-26-sm.webp",
+    "lg": "/assets/products/2402-26-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-27",
+  "ref": "2402-27",
+  "name": "Charcoal Dobby Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three charcoal black and white woven kitchen towels: dobby-dot stripes with a herringbone centre, a gingham check and a pinstripe with a solid band",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-27-sm.webp",
+    "lg": "/assets/products/2402-27-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-28",
+  "ref": "2402-28",
+  "name": "Sky Blue Waffle Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three sky blue and white woven kitchen towels: a fine stripe with a solid band, a gingham check and a waffle weave",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Blue",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-28-sm.webp",
+    "lg": "/assets/products/2402-28-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-29",
+  "ref": "2402-29",
+  "name": "Royal Blue Dobby Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three royal blue and white woven kitchen towels: dobby-dot stripes with a herringbone centre, a gingham check and a solid with a stripe border",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Blue",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-29-sm.webp",
+    "lg": "/assets/products/2402-29-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-30",
+  "ref": "2402-30",
+  "name": "Dove Grey Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three dove grey and white woven kitchen towels: a fine stripe with a solid band, a gingham check and a herringbone waffle",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-30-sm.webp",
+    "lg": "/assets/products/2402-30-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-31",
+  "ref": "2402-31",
+  "name": "Mint & Blush Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three mint green, blush pink and white woven kitchen towels: a fine stripe with a mint band, a mint and pink gingham and a pink waffle with a mint herringbone border",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Green",
+   "Pink & Lilac",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-31-sm.webp",
+    "lg": "/assets/products/2402-31-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-32",
+  "ref": "2402-32",
+  "name": "Sand & Butter Waffle Kitchen Towel Set",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "set of three sand beige, butter yellow and white woven kitchen towels: a waffle weave with a herringbone panel, a soft gingham and a plain white",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 3 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-32-sm.webp",
+    "lg": "/assets/products/2402-32-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-34",
+  "ref": "2402-34",
+  "name": "Olive Stripe & Check Kitchen Towel Pair",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "pair of olive green and white woven kitchen towels: a pinstripe with a solid olive band and a gingham check",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 2 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Green",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-34-sm.webp",
+    "lg": "/assets/products/2402-34-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "2402-33",
+  "ref": "2402-33",
+  "name": "Cocoa Stripe & Check Kitchen Towel Pair",
+  "collection": "kitchen-towels-2402",
+  "collectionName": "Recycled Cotton Kitchen Towels",
+  "size": "45x70 cm",
+  "format": "Kitchen towels",
+  "visual": "pair of cocoa brown and white woven kitchen towels: a pinstripe with a solid brown band and a gingham check",
+  "spec": "Best quality recycled cotton (RC 80/20), 2/20s x 10s, 190 gsm woven; 2 towels per set, each 45x70 cm",
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": "500 sets",
+  "leadTime": "60 days on board after order confirmation",
+  "gsm": "190 gsm",
+  "incoterm": "FOB Mumbai",
+  "techniques": [
+   "Yarn-dyed weave",
+   "Recycled cotton"
+  ],
+  "colors": [
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/2402-33-sm.webp",
+    "lg": "/assets/products/2402-33-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   }
+  ]
+ },
+ {
+  "id": "mf-tablecloth",
+  "ref": "MF-TC",
+  "name": "Mushroom Forest Tablecloth",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Tablecloth",
+  "visual": "cotton tablecloth printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Tablecloth",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-tablecloth-scene-sm.webp",
+    "lg": "/assets/products/mf-tablecloth-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-tablecloth-sm.webp",
+    "lg": "/assets/products/mf-tablecloth-lg.webp",
+    "w": 538,
+    "h": 590,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-runner",
+  "ref": "MF-TR",
+  "name": "Mushroom Forest Table Runner",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Table runner",
+  "visual": "table runner printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, shown over a solid chocolate brown underlay",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Table runner",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-runner-scene-sm.webp",
+    "lg": "/assets/products/mf-runner-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-runner-sm.webp",
+    "lg": "/assets/products/mf-runner-lg.webp",
+    "w": 1004,
+    "h": 431,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-placemat",
+  "ref": "MF-PM",
+  "name": "Mushroom Forest Placemat",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Placemat",
+  "visual": "rectangular placemat printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, layered over a solid chocolate brown placemat",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Placemat",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-placemat-scene-sm.webp",
+    "lg": "/assets/products/mf-placemat-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-placemat-sm.webp",
+    "lg": "/assets/products/mf-placemat-lg.webp",
+    "w": 391,
+    "h": 294,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-napkin",
+  "ref": "MF-NP",
+  "name": "Mushroom Forest Napkin",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Napkin",
+  "visual": "solid chocolate brown cotton napkin that coordinates with the Mushroom Forest print",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Napkin",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Solid dyed"
+  ],
+  "colors": [
+   "Brown & Charcoal"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-napkin-scene-sm.webp",
+    "lg": "/assets/products/mf-napkin-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-napkin-sm.webp",
+    "lg": "/assets/products/mf-napkin-lg.webp",
+    "w": 256,
+    "h": 259,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-cushion",
+  "ref": "MF-CC",
+  "name": "Mushroom Forest Cushion Cover",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Cushion cover",
+  "visual": "square cushion cover printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-cushion-scene-sm.webp",
+    "lg": "/assets/products/mf-cushion-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-cushion-sm.webp",
+    "lg": "/assets/products/mf-cushion-lg.webp",
+    "w": 336,
+    "h": 331,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-chairpad",
+  "ref": "MF-CP",
+  "name": "Mushroom Forest Chair Pad",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Chair pad",
+  "visual": "square chair pad printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, with chocolate brown fabric ties",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Chair pad",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-chairpad-scene-sm.webp",
+    "lg": "/assets/products/mf-chairpad-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-chairpad-sm.webp",
+    "lg": "/assets/products/mf-chairpad-lg.webp",
+    "w": 347,
+    "h": 361,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-apron",
+  "ref": "MF-AP",
+  "name": "Mushroom Forest Apron",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Apron",
+  "visual": "bib apron printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, with a solid chocolate brown patch pocket and brown neck strap",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Apron",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-apron-scene-sm.webp",
+    "lg": "/assets/products/mf-apron-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-apron-sm.webp",
+    "lg": "/assets/products/mf-apron-lg.webp",
+    "w": 526,
+    "h": 836,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-oven-glove",
+  "ref": "MF-OG",
+  "name": "Mushroom Forest Oven Glove",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Oven glove",
+  "visual": "quilted single oven glove printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, with a chocolate brown hanging loop",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Oven glove",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-oven-glove-scene-sm.webp",
+    "lg": "/assets/products/mf-oven-glove-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-oven-glove-sm.webp",
+    "lg": "/assets/products/mf-oven-glove-lg.webp",
+    "w": 176,
+    "h": 279,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-double-glove",
+  "ref": "MF-DG",
+  "name": "Mushroom Forest Double Oven Glove",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Double oven glove",
+  "visual": "double oven glove printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, with solid chocolate brown centre panel and binding",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Double oven glove",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-double-glove-scene-sm.webp",
+    "lg": "/assets/products/mf-double-glove-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-double-glove-sm.webp",
+    "lg": "/assets/products/mf-double-glove-lg.webp",
+    "w": 251,
+    "h": 259,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-potholder",
+  "ref": "MF-PH",
+  "name": "Mushroom Forest Pot Holder",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Pot holder",
+  "visual": "square quilted pot holder printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, bound in chocolate brown with a hanging loop",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Pot holder",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-potholder-scene-sm.webp",
+    "lg": "/assets/products/mf-potholder-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-potholder-sm.webp",
+    "lg": "/assets/products/mf-potholder-lg.webp",
+    "w": 185,
+    "h": 195,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-kitchen-towel",
+  "ref": "MF-KT",
+  "name": "Mushroom Forest Kitchen Towel",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Kitchen towel",
+  "visual": "cotton kitchen towel printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Kitchen towel",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-kitchen-towel-scene-sm.webp",
+    "lg": "/assets/products/mf-kitchen-towel-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-kitchen-towel-sm.webp",
+    "lg": "/assets/products/mf-kitchen-towel-lg.webp",
+    "w": 408,
+    "h": 535,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mf-tote",
+  "ref": "MF-TB",
+  "name": "Mushroom Forest Tote Bag",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Tote bag",
+  "visual": "cotton tote bag printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, with long chocolate brown handles",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Tote bag",
+  "categorySlug": "lifestyle",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mf-tote-scene-sm.webp",
+    "lg": "/assets/products/mf-tote-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mf-tote-sm.webp",
+    "lg": "/assets/products/mf-tote-lg.webp",
+    "w": 303,
+    "h": 342,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-tablecloth",
+  "ref": "HP-TC",
+  "name": "Harvest Plaid Tablecloth",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Tablecloth",
+  "visual": "cotton tablecloth in a brick red, slate teal, ochre and white tartan plaid",
+  "spec": null,
+  "category": "Tablecloth",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-tablecloth-scene-sm.webp",
+    "lg": "/assets/products/hp-tablecloth-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-tablecloth-sm.webp",
+    "lg": "/assets/products/hp-tablecloth-lg.webp",
+    "w": 524,
+    "h": 573,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-runner",
+  "ref": "HP-TR",
+  "name": "Harvest Plaid Table Runner",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Table runner",
+  "visual": "table runner in a brick red, slate teal, ochre and white tartan plaid",
+  "spec": null,
+  "category": "Table runner",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-runner-scene-sm.webp",
+    "lg": "/assets/products/hp-runner-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-runner-sm.webp",
+    "lg": "/assets/products/hp-runner-lg.webp",
+    "w": 410,
+    "h": 484,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-placemat",
+  "ref": "HP-PM",
+  "name": "Harvest Plaid Placemat",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Placemat",
+  "visual": "rectangular placemat in a brick red, slate teal, ochre and white tartan plaid, layered over a solid brick red placemat",
+  "spec": null,
+  "category": "Placemat",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-placemat-scene-sm.webp",
+    "lg": "/assets/products/hp-placemat-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-placemat-sm.webp",
+    "lg": "/assets/products/hp-placemat-lg.webp",
+    "w": 316,
+    "h": 262,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-napkin",
+  "ref": "HP-NP",
+  "name": "Harvest Plaid Napkin",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Napkin",
+  "visual": "solid brick red cotton napkin that coordinates with the Harvest Plaid range",
+  "spec": null,
+  "category": "Napkin",
+  "categorySlug": "table-linen",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Solid dyed"
+  ],
+  "colors": [
+   "Red & Rust"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-napkin-scene-sm.webp",
+    "lg": "/assets/products/hp-napkin-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-napkin-sm.webp",
+    "lg": "/assets/products/hp-napkin-lg.webp",
+    "w": 208,
+    "h": 190,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-cushion",
+  "ref": "HP-CC",
+  "name": "Harvest Plaid Cushion Cover",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Cushion cover",
+  "visual": "square cushion cover in a brick red, slate teal, ochre and white tartan plaid",
+  "spec": null,
+  "category": "Cushion cover",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-cushion-scene-sm.webp",
+    "lg": "/assets/products/hp-cushion-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-cushion-sm.webp",
+    "lg": "/assets/products/hp-cushion-lg.webp",
+    "w": 246,
+    "h": 240,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-chairpad",
+  "ref": "HP-CP",
+  "name": "Harvest Plaid Chair Pad",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Chair pad",
+  "visual": "square chair pad in a brick red, slate teal, ochre and white tartan plaid, with brick red fabric ties",
+  "spec": null,
+  "category": "Chair pad",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-chairpad-scene-sm.webp",
+    "lg": "/assets/products/hp-chairpad-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-chairpad-sm.webp",
+    "lg": "/assets/products/hp-chairpad-lg.webp",
+    "w": 208,
+    "h": 232,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-seat-cushion",
+  "ref": "HP-SC",
+  "name": "Harvest Plaid Seat Cushion",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Seat cushion",
+  "visual": "tie-on seat cushion in a brick red, slate teal, ochre and white tartan plaid, with brick red ties",
+  "spec": null,
+  "category": "Seat cushion",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-seat-cushion-scene-sm.webp",
+    "lg": "/assets/products/hp-seat-cushion-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-seat-cushion-sm.webp",
+    "lg": "/assets/products/hp-seat-cushion-lg.webp",
+    "w": 256,
+    "h": 283,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-box-cushion",
+  "ref": "HP-BC",
+  "name": "Harvest Plaid Box Cushion",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Box cushion",
+  "visual": "deep box-edged floor or seat cushion in a brick red, slate teal, ochre and white tartan plaid, with brick red sides, a tufted button and a carry handle",
+  "spec": null,
+  "category": "Box cushion",
+  "categorySlug": "cushion-covers",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-box-cushion-scene-sm.webp",
+    "lg": "/assets/products/hp-box-cushion-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-box-cushion-sm.webp",
+    "lg": "/assets/products/hp-box-cushion-lg.webp",
+    "w": 292,
+    "h": 220,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-apron",
+  "ref": "HP-AP",
+  "name": "Harvest Plaid Apron",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Apron",
+  "visual": "bib apron in a brick red, slate teal, ochre and white tartan plaid, with a solid brick red patch pocket and neck strap",
+  "spec": null,
+  "category": "Apron",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-apron-scene-sm.webp",
+    "lg": "/assets/products/hp-apron-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-apron-sm.webp",
+    "lg": "/assets/products/hp-apron-lg.webp",
+    "w": 370,
+    "h": 650,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-oven-gloves",
+  "ref": "HP-OG",
+  "name": "Harvest Plaid Oven Glove Pair",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Oven glove",
+  "visual": "pair of oven gloves: one in a brick red, slate teal, ochre and white tartan plaid, one in quilted solid brick red",
+  "spec": null,
+  "category": "Oven glove",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-oven-gloves-scene-sm.webp",
+    "lg": "/assets/products/hp-oven-gloves-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-oven-gloves-sm.webp",
+    "lg": "/assets/products/hp-oven-gloves-lg.webp",
+    "w": 280,
+    "h": 212,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-double-mitt",
+  "ref": "HP-DM",
+  "name": "Harvest Plaid Double Oven Mitt",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Double oven glove",
+  "visual": "double oven mitt with pockets in a brick red, slate teal, ochre and white tartan plaid and a solid brick red centre panel",
+  "spec": null,
+  "category": "Double oven glove",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-double-mitt-scene-sm.webp",
+    "lg": "/assets/products/hp-double-mitt-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-double-mitt-sm.webp",
+    "lg": "/assets/products/hp-double-mitt-lg.webp",
+    "w": 204,
+    "h": 206,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-potholders",
+  "ref": "HP-PH",
+  "name": "Harvest Plaid Pot Holder Pair",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Pot holder",
+  "visual": "pair of square pot holders: one in a brick red, slate teal, ochre and white tartan plaid, one in diamond-quilted solid brick red, each with a hanging loop",
+  "spec": null,
+  "category": "Pot holder",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-potholders-scene-sm.webp",
+    "lg": "/assets/products/hp-potholders-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-potholders-sm.webp",
+    "lg": "/assets/products/hp-potholders-lg.webp",
+    "w": 292,
+    "h": 184,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "hp-kitchen-towels",
+  "ref": "HP-KT",
+  "name": "Harvest Plaid Kitchen Towel Set",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Kitchen towel set",
+  "visual": "set of three kitchen towels: a brick red, slate teal and ochre tartan plaid, a fine red windowpane check on white, and a solid brick red",
+  "spec": null,
+  "category": "Kitchen towel set",
+  "categorySlug": "kitchen-textiles",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/hp-kitchen-towels-scene-sm.webp",
+    "lg": "/assets/products/hp-kitchen-towels-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/hp-kitchen-towels-sm.webp",
+    "lg": "/assets/products/hp-kitchen-towels-lg.webp",
+    "w": 732,
+    "h": 396,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "mushroom-forest-set",
+  "ref": "SET-MUSHROOM",
+  "name": "Mushroom Forest Kitchen & Table Collection",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Kitchen & table set",
+  "visual": "coordinated kitchen and table range printed with woodland mushrooms and leaves in chocolate brown, mustard, white and black on a soft cream ground, paired with solid chocolate brown: tablecloth, runner, placemats, napkins, cushion, chair pad, apron, oven glove, double oven glove, potholder, kitchen towel and tote bag",
+  "spec": "Print repeat 16 x 16 cm; colours White, Pantone 12-0605 TPX, 19-1241 TPX, 16-0947 TPX and Black; base fabric confirmed with your quotation",
+  "category": "Kitchen & table set",
+  "categorySlug": "table-kitchen-sets",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Gold & Mustard",
+   "Brown & Charcoal",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/mushroom-forest-set_a-scene-sm.webp",
+    "lg": "/assets/products/mushroom-forest-set_a-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mushroom-forest-set_b-scene-sm.webp",
+    "lg": "/assets/products/mushroom-forest-set_b-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/mushroom-forest-set_a-sm.webp",
+    "lg": "/assets/products/mushroom-forest-set_a-lg.webp",
+    "w": 1280,
+    "h": 905,
+    "styled": false,
+    "kind": "Design board"
+   },
+   {
+    "sm": "/assets/products/mushroom-forest-set_b-sm.webp",
+    "lg": "/assets/products/mushroom-forest-set_b-lg.webp",
+    "w": 1280,
+    "h": 905,
+    "styled": false,
+    "kind": "Design board"
+   }
+  ]
+ },
+ {
+  "id": "harvest-plaid-set",
+  "ref": "SET-PLAID",
+  "name": "Harvest Plaid Kitchen & Table Collection",
+  "collection": "kitchen-table-coordinates",
+  "collectionName": "Kitchen & Table Coordinates",
+  "size": null,
+  "format": "Kitchen & table set",
+  "visual": "coordinated kitchen and table range in a brick red, slate teal, ochre and white tartan plaid, paired with solid brick red: tablecloth, runner, placemats, napkins, cushion, chair pad, seat and box cushions, apron, oven gloves, double mitt, potholders and a set of three kitchen towels",
+  "spec": null,
+  "category": "Kitchen & table set",
+  "categorySlug": "table-kitchen-sets",
+  "moq": null,
+  "leadTime": null,
+  "gsm": null,
+  "incoterm": null,
+  "techniques": [
+   "Coordinated print"
+  ],
+  "colors": [
+   "Blue",
+   "Red & Rust",
+   "Gold & Mustard",
+   "Neutral"
+  ],
+  "images": [
+   {
+    "sm": "/assets/products/harvest-plaid-set-scene-sm.webp",
+    "lg": "/assets/products/harvest-plaid-set-scene-lg.webp",
+    "w": 1280,
+    "h": 1600,
+    "styled": true,
+    "kind": "Styled image"
+   },
+   {
+    "sm": "/assets/products/harvest-plaid-set-sm.webp",
+    "lg": "/assets/products/harvest-plaid-set-lg.webp",
+    "w": 1600,
+    "h": 922,
+    "styled": false,
+    "kind": "Design board"
    }
   ]
  }

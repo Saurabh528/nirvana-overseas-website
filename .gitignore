@@ -5,3 +5,5 @@ __pycache__/
 assets/originals/
 assets/styled/
 assets/generation.log
+*.xlsx
+assets/example/

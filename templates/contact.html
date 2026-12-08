@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+  <header class="page-head">
+    <span class="eyebrow">Contact · Request a quote</span>
+    <h1>Tell us what you <em>need.</em></h1>
+    <p class="lead">A few details help us reply with something useful: options, samples and a quotation with MOQ, price basis and lead time. We reply within one working day.</p>
+  </header>
+
+  <div class="contact-grid">
+    <form class="form" id="quote-form" novalidate>
+      <div class="field">
+        <span class="field-label" id="intent-l" style="font-size:14px;font-weight:500">I would like to</span>
+        <fieldset aria-labelledby="intent-l">
+          <label><input type="radio" name="intent" value="quote" checked> Request a quote</label>
+          <label><input type="radio" name="intent" value="sample"> Request a sample</label>
+          <label><input type="radio" name="intent" value="customisation"> Discuss customisation</label>
+        </fieldset>
+      </div>
+
+      <div class="field" id="quote-list">
+        <span style="font-size:14px;font-weight:500">Products in your quote list</span>
+        <div class="chips" data-quote-chips style="margin:4px 0 0"><span class="note">None yet. Add products with “Add to quote list”, or describe what you need below.</span></div>
+      </div>
+
+      <div class="two">
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name" placeholder=" "></div>
+        <div class="field"><label for="f-company">Company *</label><input id="f-company" name="company" required autocomplete="organization" placeholder=" "></div>
+        <div class="field"><label for="f-email">Business email *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder=" "></div>
+        <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name"></div>
+        <div class="field"><label for="f-buyer">Buyer type</label>
+          <select class="select" id="f-buyer" name="buyer">
+            {% for k, label, note in buyers %}<option value="{{ k }}" data-note="{{ note }}">{{ label }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label for="f-product">Product of interest</label>
+          <select class="select" id="f-product" name="product">
+            <option value="">Select a category</option>
+            {% for c in categories %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}
+            <option value="made-to-order">Other product, made to order</option>
+            <option value="fabrics">Fabrics</option>
+          </select></div>
+      </div>
+      <p class="buyer-note" data-buyer-note></p>
+      <div class="field"><label for="f-qty">Estimated quantity <span class="hint">per design, if known</span></label><input id="f-qty" name="quantity" placeholder="e.g. 1,000 sets per colourway"></div>
+      <div class="field"><label for="f-custom">Customisation requirements <span class="hint">colours, sizes, fabric, branding, packaging</span></label><textarea id="f-custom" name="customisation"></textarea></div>
+      <div class="field"><label for="f-msg">Additional comments <span class="hint">target price, delivery window, destination port</span></label><textarea id="f-msg" name="comments"></textarea></div>
+      <div class="btn-row" style="align-items:center">
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+        <a class="link" href="{{ company.whatsapp }}" target="_blank" rel="noopener">Or message us on WhatsApp</a>
+      </div>
+      <div class="form-status" role="status" data-form-status hidden></div>
+      <p class="note">We use your details only to answer this enquiry.</p>
+    </form>
+
+    <aside class="contact-info">
+      <h2 style="font-size:32px">Talk to us directly</h2>
+      <dl>
+        <div><dt>Export enquiries</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd></div>
+        <div><dt>Direct</dt><dd><a href="mailto:{{ company.email_direct }}">{{ company.email_direct }}</a></dd></div>
+        <div><dt>Phone / WhatsApp</dt><dd><a href="tel:{{ company.phone_tel }}">{{ company.phone }}</a><br><a href="tel:{{ company.phone2_tel }}">{{ company.phone2 }}</a></dd></div>
+        <div><dt>Facility</dt><dd>{{ company.address|safe }}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/data/products.js?v={{ v.data }}"></script>{% endblock %}
