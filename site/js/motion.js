@@ -312,6 +312,153 @@
     form.addEventListener("input", check); form.addEventListener("change", check); check();
   }
 
+  /* ================= SCROLL JOURNEY: something moves all the way down ================= */
+  if (!reduce) {
+    const vh = () => innerHeight;
+    const onEnter = (els, fn, margin = "0px 0px -12% 0px") => {
+      const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); ob.unobserve(e.target); } }), { rootMargin: margin });
+      els.forEach(el => ob.observe(el));
+    };
+
+    /* a. headings: words rise into place; italic words get a running-stitch underline */
+    const split = node => {
+      let i = 0;
+      const walk = el => [...el.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const s = document.createElement("span"); s.textContent = part; s.style.setProperty("--i", i++);
+            w.append(s); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+      walk(node);
+      node.style.setProperty("--n", i);
+      node.classList.add("words");
+    };
+    const heads = $$("main h1, main h2").filter(h => !h.closest(".studio"));
+    heads.forEach(split);
+    onEnter(heads, h => h.classList.add("words-in"), "0px 0px -8% 0px");
+
+    /* b. photos unroll downwards like cloth as they arrive */
+    const drops = $$(".split .img, .cat-card .img, .card .ph, .pdp [data-main]");
+    drops.forEach(el => { el.classList.add("drop"); const sib = [...el.parentElement.parentElement.children].indexOf(el.parentElement); el.style.setProperty("--d", `${(Math.max(0, sib) % 4) * 90}ms`); });
+    onEnter(drops, el => el.classList.add("dropped"), "0px 0px -6% 0px");
+
+    /* c. numbers count up */
+    const counters = $$(".hero-note span").filter(s => /\d/.test(s.textContent));
+    onEnter(counters, s => {
+      const m = s.textContent.match(/(\d+)/); if (!m) return;
+      const n = +m[1], [pre, post] = s.textContent.split(m[1]), t0 = performance.now();
+      const step = now => { const k = easeOut(clamp01((now - t0) / 1400)); s.textContent = pre + Math.round(n * k) + post; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+
+    /* d. lists that get sewn: capability dividers, quality steps ticked off, buyer cards swing in like tags */
+    const sewn = $$(".numbered > div, .steps li, .segments > div");
+    sewn.forEach(el => { el.style.setProperty("--k", [...el.parentElement.children].indexOf(el)); el.classList.add("await"); });
+    onEnter(sewn, el => el.classList.add("sewn-in"));
+
+    /* e. fabric ribbon on the home page: two rows of swatches sliding in opposite directions */
+    const catSec = $(".cat-grid")?.closest("section");
+    let ribbon = null;
+    if (catSec) {
+      const IDS = ["cc-2503-01", "2402-25", "2408-01", "25001-10", "cc-2503-03", "2402-26", "2408-05", "dnr2406-05", "cc-2503-08", "2402-29",
+        "2408-07", "25001-06", "cc-2503-11", "2402-33", "2408-02", "dnr2406-20", "cc-2503-13", "2402-34", "25001-14", "cc-2503-04", "24005-03", "2408-03", "25001-02", "dnr2406-12"];
+      // pinked (zig-zag) edges, like a cut fabric sample
+      const T = 14, pts = [];
+      for (let i = 0; i <= T; i++) pts.push(`${(i / T) * 100}% ${i % 2 ? 0 : 2.6}%`);
+      for (let i = 1; i <= T; i++) pts.push(`${i % 2 ? 100 : 97.4}% ${(i / T) * 100}%`);
+      for (let i = T - 1; i >= 0; i--) pts.push(`${(i / T) * 100}% ${i % 2 ? 100 : 97.4}%`);
+      for (let i = T - 1; i >= 1; i--) pts.push(`${i % 2 ? 0 : 2.6}% ${(i / T) * 100}%`);
+      const pinked = `polygon(${pts.join(",")})`;
+      const sw = ids => ids.map((id, i) => `<i style="background-image:url('${BASE}/assets/products/${id}-sm.webp');--r:${((i * 37) % 7) - 3}deg"></i>`).join("");
+      const a = IDS.slice(0, 12), b = IDS.slice(12);
+      ribbon = document.createElement("section");
+      ribbon.className = "ribbon"; ribbon.setAttribute("aria-label", "Fabric samples from the range");
+      ribbon.innerHTML = `<div class="ribbon-row" data-dir="-1">${sw(a.concat(a))}</div><div class="ribbon-row" data-dir="1">${sw(b.concat(b))}</div>
+        <p class="ribbon-cap"><span>Woven</span><span>Embroidered</span><span>Printed</span><span>Tufted</span><span>Handloomed</span></p>`;
+      ribbon.style.setProperty("--pinked", pinked);
+      catSec.after(ribbon);
+    }
+
+    /* f. a swing tag hangs from the closing banner and sways with scroll speed */
+    const band = $(".band .wrap");
+    let tag = null;
+    if (band) {
+      tag = document.createElement("div");
+      tag.className = "swing-tag"; tag.setAttribute("aria-hidden", "true");
+      tag.innerHTML = '<i class="st-string"></i><div class="st-card"><i class="st-hole"></i><b>NIRVANA</b><span>OVERSEAS</span><em>Made in India</em><small>Samples on request</small></div>';
+      band.classList.add("has-tag"); band.append(tag);
+    }
+
+    /* g. sewing progress: a line under the header that sews across as the page scrolls */
+    const header = $(".site-header");
+    let prog = null;
+    if (header) {
+      prog = document.createElement("div");
+      prog.className = "sew-progress"; prog.setAttribute("aria-hidden", "true");
+      prog.innerHTML = '<i></i><svg viewBox="-3 -14 6 28" width="6" height="28"><path d="M0,-12 L1.4,6 L0,9 L-1.4,6 Z"/><ellipse cx="0" cy="-8.5" rx=".6" ry="2" fill="#f7f3ec"/></svg>';
+      header.append(prog);
+    }
+
+    /* one scroll loop for everything that follows the scroll position */
+    const heroImg = $(".hero .hero-media img"), heroBox = heroImg && heroImg.closest(".hero-media");
+    const bigImgs = $$(".split .img img");
+    let lastY = scrollY, vel = 0, ang = 0, angV = 0, ticking = false;
+    function frame() {
+      ticking = false;
+      const y = scrollY, H = vh(), docH = document.documentElement.scrollHeight - H;
+      vel = vel * .8 + (y - lastY) * .2; lastY = y;
+
+      if (prog) {
+        const k = docH > 0 ? clamp01(y / docH) : 0;
+        prog.style.setProperty("--p", k);
+        prog.classList.toggle("on", y > 4);
+      }
+      if (heroBox && heroBox.classList.contains("revealed")) {               // the table drifts away as you leave the hero
+        const k = clamp01(y / (heroBox.offsetHeight || 1));
+        heroBox.style.setProperty("--hy", `${k * 60}px`); heroBox.style.setProperty("--hs", 1 + k * .06);
+      }
+      bigImgs.forEach(img => {                                               // gentle depth on large photos
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > H) return;
+        const k = (r.top + r.height / 2 - H / 2) / H;
+        img.style.transform = `translateY(${(k * -7).toFixed(2)}%) scale(1.14)`;
+      });
+      if (ribbon) {
+        const r = ribbon.getBoundingClientRect();
+        if (r.bottom > -200 && r.top < H + 200) {
+          const off = (H - r.top) * .45;
+          $$(".ribbon-row", ribbon).forEach(row => {
+            const w = row.scrollWidth / 2, d = +row.dataset.dir;
+            const x = d < 0 ? -(off % w) : -w + (off % w);
+            row.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+          });
+        }
+      }
+      if (tag) {                                                              // a damped spring pushed by scroll speed
+        angV += -ang * .06 - angV * .12 + vel * .045;
+        ang += angV;
+        ang = Math.max(-28, Math.min(28, ang));
+        tag.style.setProperty("--a", `${ang.toFixed(2)}deg`);
+        if (Math.abs(ang) > .05 || Math.abs(angV) > .05 || Math.abs(vel) > .5) { requestAnimationFrame(frame); ticking = true; return; }
+      }
+      if (Math.abs(vel) > .5) { requestAnimationFrame(frame); ticking = true; }
+    }
+    const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", kick);
+    kick();
+    // the hero photo can follow the scroll once its reveal has finished
+    heroBox && new MutationObserver(() => { if (heroBox.classList.contains("revealed")) setTimeout(() => { heroBox.classList.add("settled"); kick(); }, 1700); })
+      .observe(heroBox, { attributes: true, attributeFilter: ["class"] });
+  }
+
   /* ================= SITE-WIDE: STITCH DETAILS ================= */
   $$("main > section + section").forEach(sec => {
     const seam = document.createElement("div");
