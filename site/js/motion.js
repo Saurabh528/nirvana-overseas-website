@@ -799,7 +799,7 @@
       const cv = $(".jr-cv", sec), ctx = cv.getContext("2d"), photo = $(".jr-photo", sec);
       const chs = $$(".jr-ch", sec), countB = $(".jr-count b", sec), nameEl = $(".jr-name", sec);
       const fab = document.createElement("canvas"), fx2 = fab.getContext("2d");
-      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, cx0 = 0, cy0 = 0, cyI = 0, mob = false, now = 0;
+      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, cx0 = 0, cy0 = 0, cyI = 0, bS = 1, mob = false, now = 0;
       const t0 = performance.now();
 
       const seg = (u, a, b) => clamp01((u - a) / (b - a));
@@ -828,7 +828,12 @@
         const avail = Math.max(120 * dpr, bottom - top);
         S = Math.min(W * (mob ? .72 : .3), avail / 1.66);
         cy0 = top + (avail - 1.6 * S) / 2 + .84 * S;
-        if (INTRO && mob) { const it = $(".jr-intro", sec).offsetTop * dpr; cyI = (top + it) / 2 - .24 * S; }
+        if (INTRO && mob) {
+          // the opening view still has the top bar above the menu; fit the boll into the gap above the headline
+          const tI = top + ($(".topbar")?.offsetHeight || 0) * dpr, gap = $(".jr-intro", sec).offsetTop * dpr - 10 * dpr - tI;
+          bS = Math.max(.35, Math.min(1, gap / (.56 * S)));
+          cyI = tI + gap / 2 - .045 * S * bS - .2 * S;
+        }
         cx0 = W / 2;
         fab.width = fab.height = Math.max(2, Math.round(S * .9));
       }
@@ -951,7 +956,7 @@
         const F = S * .9, fxL = cx - F / 2, fyT = cy + S * .06 - F / 2, c = F / N;
 
         // 1. fibre: the boll's fibres are drawn out and twisted into a strand
-        const R = S * .2, bx = cx, by0 = cy + S * .2;
+        const R = S * .2 * (mob && INTRO ? lerp(bS, 1, io(seg(u, -.3, .15))) : 1), bx = cx, by0 = cy + S * .2;
         const drop = io(seg(u, 1.0, 1.4)), bAl = 1 - drop;
         const by = by0 + drop * S * .9;
         const e = io(seg(u, .12, 1));

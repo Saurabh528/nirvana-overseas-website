@@ -335,6 +335,10 @@
   .jr-intro .hero-copy h1 { font-size: 40px; }
   .jr-intro .lead { margin: 14px 0 20px; font-size: 15px; }
   .jr-intro .hero-note { display: none; }
+  .jr-intro .eyebrow { margin-bottom: 4px; }
+  .jr-intro .btn-row { display: flex; flex-wrap: nowrap; gap: 10px; }
+  .jr-intro .btn { min-height: 46px; padding: 12px 16px; font-size: 13.5px; flex: 1 1 auto; white-space: nowrap; }
+  .jr-intro .lead { line-height: 1.55; }
   .jr-cue { display: none; }
 }
 
