@@ -6,6 +6,7 @@ whole test site can be clicked through. Styles, scripts and images are shared wi
 
   .venv/bin/python scripts/build_lab.py
 """
+import hashlib
 import re
 import shutil
 import sys
@@ -20,11 +21,16 @@ from build_pages import BASE  # noqa: E402
 LINK = re.compile(r'href="' + re.escape(BASE) + r'/((?:product/)?[\w-]+\.html)?([?#][^"]*)?"')
 
 
+def version(name: str) -> str:
+    """Short content hash, so browsers fetch lab.css/lab.js again whenever they change."""
+    return hashlib.sha1((LAB / name).read_bytes()).hexdigest()[:8]
+
+
 def convert(html: str) -> str:
     html = LINK.sub(lambda m: f'href="{BASE}/lab/{m.group(1) or ""}{m.group(2) or ""}"', html)
     html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
-    html = html.replace("</head>", f'<link rel="stylesheet" href="{BASE}/lab/lab.css">\n</head>', 1)
-    html = html.replace("</body>", f'<script src="{BASE}/lab/lab.js"></script>\n</body>', 1)
+    html = html.replace("</head>", f'<link rel="stylesheet" href="{BASE}/lab/lab.css?v={version("lab.css")}">\n</head>', 1)
+    html = html.replace("</body>", f'<script src="{BASE}/lab/lab.js?v={version("lab.js")}"></script>\n</body>', 1)
     return html
 
 
