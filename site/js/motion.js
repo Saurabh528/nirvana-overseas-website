@@ -501,4 +501,257 @@
     });
   }
 
+  /* ================= HOME: COLLECTION WORLDS (cinematic stage) ================= */
+  const heroSec = $(".hero");
+  if (heroSec) {
+    const IMG = id => `${BASE}/assets/products/${id.split("@")[0]}`;
+    const POS = id => id.split("@")[1] || "50% 58%";
+    const WORLDS = [
+      { name: "Harvest Plaid", kicker: "Kitchen & Table Coordinates", word: "PLAID", img: "harvest-plaid-set-scene-lg.webp",
+        line: "One plaid carried across the whole table and kitchen: tablecloth, runner, placemats, napkins, aprons, oven gloves and cushions.",
+        chips: ["13 coordinated pieces", "Coordinated print"], coll: "kitchen-table-coordinates",
+        bg: "#6a2c1e", pal: ["#c0503a", "#2f4a5c", "#d69a2d", "#efe6d4"], sw: ["hp-placemat-sm.webp@24% 45%", "hp-napkin-sm.webp@50% 50%"] },
+      { name: "Emerald Herringbone", kicker: "Recycled Cotton Kitchen Towels", word: "WEAVE", img: "2402-25-lg.webp",
+        line: "Herringbone, waffle and gingham, yarn-dyed and woven in RC 80/20 recycled cotton. Three towels to a set, 45×70 cm.",
+        chips: ["190 gsm", "Yarn-dyed weave", "MOQ 500 sets"], coll: "kitchen-towels-2402",
+        bg: "#0d4636", pal: ["#1f8a5e", "#f3f0e6", "#0a3328", "#f3f0e6"], sw: ["2402-25-sm.webp", "2402-34-sm.webp"] },
+      { name: "Bobble Cross", kicker: "Handwoven Tassel Cushions", word: "LOOM", img: "cc-2503-09-lg.webp",
+        line: "Handwoven cotton with a raised bobble motif, a navy band and tassels at every corner, backed in cotton duck.",
+        chips: ["Handwoven", "Tufting & loops", "15 designs"], coll: "woven-tassel-2503",
+        bg: "#1a2643", pal: ["#2e4277", "#efe6d4", "#c9a64a", "#efe6d4"], sw: ["cc-2503-08-sm.webp", "cc-2503-01-sm.webp"] },
+      { name: "Damask Bloom", kicker: "Artisan Collection", word: "STITCH", img: "2408-01-lg.webp",
+        line: "Dense hand embroidery on dyed cotton slub, finished by hand with a blanket-stitched edge.",
+        chips: ["Hand embroidery", "50×50 cm", "14 designs"], coll: "artisan-collection",
+        bg: "#71451f", pal: ["#b4552d", "#8c8a5a", "#e9dcc3", "#d9a441"], sw: ["2408-01-sm.webp", "2408-05-sm.webp"] },
+      { name: "Red Snowflake", kicker: "Signature Embroidered Cushions", word: "FESTIVE", img: "dnr2406-05-lg.webp",
+        line: "Chain-stitch embroidery and bead work on dyed cotton, from a range of more than forty seasonal designs.",
+        chips: ["Chain stitch", "Beadwork", "44 designs"], coll: "signature-cushions-2406",
+        bg: "#861a22", pal: ["#c8323a", "#f4efe6", "#2f5a3a", "#f4efe6"], sw: ["dnr2406-05-sm.webp", "dnr2406-20-sm.webp"] },
+      { name: "Charcoal Pinstripe", kicker: "Duvet Cover Sets", word: "STRIPE", img: "nr-250225-03_a-lg.webp",
+        line: "Yarn-dyed pinstripe in 100% cotton with a solid back. Duvet cover 140×200 cm with a 70×90 cm pillow case.",
+        chips: ["Yarn-dyed weave", "100% cotton", "Set of two"], coll: "bedding-duvet-sets",
+        bg: "#343d47", pal: ["#5f6f80", "#eef0f2", "#b98b5e", "#eef0f2"], sw: ["nr-250225-03_a-sm.webp", "nr-250225-04_a-sm.webp"] },
+    ];
+
+    /* the "ingredients": textile props drawn in code */
+    const PROPS = {
+      cone(c) {
+        let l = "";
+        for (let y = 12; y <= 78; y += 3.4) { const hw = 8 + (y - 6) / 76 * 15; l += `M${30 - hw} ${y.toFixed(1)}Q30 ${(y + 2.6).toFixed(1)} ${30 + hw} ${y.toFixed(1)}`; }
+        return `<svg viewBox="0 0 74 92"><path d="M53 62q16-8 8-28t10-32" fill="none" stroke="${c[0]}" stroke-width="1.6"/><path d="M22 6h16l15 76H7z" fill="${c[0]}"/>
+          <path d="${l}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.1"/><path d="M22 6h16l15 76H7z" fill="url(#wvShade)"/>
+          <ellipse cx="30" cy="82" rx="23" ry="5" fill="#d9c7a6"/><rect x="25.5" y="0" width="9" height="7" rx="1.5" fill="#e9dcc3"/></svg>`;
+      },
+      boll() {
+        return `<svg viewBox="0 0 64 64"><path d="M32 36L13 52l12-6 7 16 7-16 12 6z" fill="#6b4a2f"/>
+          <g fill="#f8f5ee" stroke="#e1d8c8" stroke-width="1"><circle cx="21" cy="29" r="12"/><circle cx="43" cy="29" r="12"/><circle cx="32" cy="17" r="12.5"/><circle cx="32" cy="33" r="11"/></g>
+          <g fill="none" stroke="#e6ddcd" stroke-width="1.2"><path d="M26 22q4 3 2 8"/><path d="M38 22q-3 4 0 8"/></g></svg>`;
+      },
+      curl(c) {
+        return `<svg viewBox="0 0 90 70"><path d="M4 50C20 66 40 60 38 42S18 22 30 12 64 10 60 30 40 52 58 58s26-10 28-24" fill="none" stroke="${c[0]}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+      },
+      tassel(c) {
+        let f = ""; for (let i = 0; i < 13; i++) { const x = 21 + i * 1.6; f += `<path d="M${x.toFixed(1)} 40q${(i - 6) * .6} 22 ${((i - 6) * 1.3).toFixed(1)} 44"/>`; }
+        return `<svg viewBox="0 0 64 96"><path d="M31 0v20" stroke="${c[1]}" stroke-width="1.6"/><ellipse cx="31" cy="27" rx="9" ry="9.5" fill="${c[1]}"/>
+          <rect x="21" y="34" width="20" height="5" rx="2" fill="${c[0]}"/><g fill="none" stroke="${c[1]}" stroke-width="1.5" stroke-linecap="round">${f}</g></svg>`;
+      },
+      button(c) {
+        return `<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="${c[2] || c[0]}"/><circle cx="25" cy="25" r="16" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+          <g fill="rgba(0,0,0,.45)"><circle cx="20" cy="20" r="2.6"/><circle cx="30" cy="20" r="2.6"/><circle cx="20" cy="30" r="2.6"/><circle cx="30" cy="30" r="2.6"/></g>
+          <path d="M20 20l10 10M30 20L20 30" stroke="${c[1]}" stroke-width="1.6"/><circle cx="18" cy="15" r="6" fill="rgba(255,255,255,.18)"/></svg>`;
+      },
+      spool(c) {
+        let l = ""; for (let y = 14; y <= 62; y += 3) l += `M14 ${y}h36`;
+        return `<svg viewBox="0 0 64 78"><rect x="6" y="2" width="52" height="10" rx="3" fill="#b98652"/><rect x="6" y="64" width="52" height="10" rx="3" fill="#a87543"/>
+          <rect x="13" y="12" width="38" height="52" fill="${c[0]}"/><path d="${l}" stroke="rgba(0,0,0,.16)" stroke-width="1"/><rect x="13" y="12" width="38" height="52" fill="url(#wvShadeH)"/></svg>`;
+      },
+      needle(c) {
+        return `<svg viewBox="0 0 120 40"><path d="M6 30c30-24 60 14 84-10" fill="none" stroke="${c[0]}" stroke-width="1.6"/>
+          <path d="M84 22L118 6l-30 20z" fill="#c9c6bf"/><path d="M84 22l4 4 30-20z" fill="#8f8b84"/><ellipse cx="90" cy="21" rx="3.4" ry="1.2" transform="rotate(-25 90 21)" fill="#3a3732"/></svg>`;
+      },
+      swatch: null,
+    };
+    const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="wvShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+      <linearGradient id="wvShadeH" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs></svg>`;
+    // where props sit around the photo, in % of the visual box; d = depth (far < 1 < near)
+    const SLOTS = [
+      { x: 13, y: 17, d: .62, r: -18 }, { x: 80, y: 11, d: 1.05, r: 14 }, { x: 91, y: 47, d: .6, r: 30 }, { x: 10, y: 58, d: 1.08, r: -8 },
+      { x: 82, y: 79, d: 1.55, r: -24 }, { x: 22, y: 89, d: .72, r: 12 }, { x: 93, y: 24, d: 1.32, r: -6 }, { x: 4, y: 35, d: 1.5, r: 22 },
+    ];
+    const KINDS = [
+      ["cone", "swatch", "button", "curl", "cone", "boll", "swatch", "spool"],
+      ["boll", "swatch", "curl", "cone", "swatch", "boll", "spool", "needle"],
+      ["tassel", "swatch", "cone", "boll", "tassel", "curl", "swatch", "button"],
+      ["needle", "swatch", "spool", "curl", "swatch", "button", "cone", "tassel"],
+      ["button", "swatch", "needle", "curl", "swatch", "spool", "cone", "boll"],
+      ["button", "swatch", "spool", "boll", "swatch", "curl", "needle", "cone"],
+    ];
+    const T = 12, pk = [];
+    for (let i = 0; i <= T; i++) pk.push(`${(i / T) * 100}% ${i % 2 ? 0 : 4}%`);
+    for (let i = 1; i <= T; i++) pk.push(`${i % 2 ? 100 : 96}% ${(i / T) * 100}%`);
+    for (let i = T - 1; i >= 0; i--) pk.push(`${(i / T) * 100}% ${i % 2 ? 100 : 96}%`);
+    for (let i = T - 1; i >= 1; i--) pk.push(`${i % 2 ? 0 : 4}% ${(i / T) * 100}%`);
+    const PINKED = `polygon(${pk.join(",")})`;
+
+    const sec = document.createElement("section");
+    sec.className = "worlds";
+    sec.setAttribute("aria-roledescription", "carousel");
+    sec.setAttribute("aria-label", "Collections");
+    sec.innerHTML = `${DEFS}
+      <div class="wv-bar top"></div><div class="wv-bar bot"></div>
+      <div class="wv-stage">
+        <div class="wv-copy" aria-live="polite"></div>
+        <div class="wv-visual">
+          <div class="wv-word" aria-hidden="true"></div>
+          <div class="wv-props back" aria-hidden="true"></div>
+          <div class="wv-frame"></div>
+          <div class="wv-props front" aria-hidden="true"></div>
+        </div>
+        <div class="wv-nav">
+          <span class="wv-count"><b>01</b> / ${String(WORLDS.length).padStart(2, "0")}</span>
+          <div class="wv-dots" role="tablist" aria-label="Choose a collection">${WORLDS.map((w, i) => `
+            <button type="button" role="tab" aria-label="${w.name}" style="--c:${w.bg};background-image:url('${IMG(w.sw[0])}');background-position:${POS(w.sw[0])}">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/></svg></button>`).join("")}</div>
+          <div class="wv-arrows"><button type="button" data-step="-1" aria-label="Previous collection">←</button><button type="button" data-step="1" aria-label="Next collection">→</button></div>
+        </div>
+      </div>
+      <div class="wv-grain" aria-hidden="true"></div>
+      <div class="wv-marquee" aria-hidden="true"><div>${"Handwoven ✦ Hand embroidery ✦ Tufting ✦ Beadwork ✦ Yarn-dyed ✦ Rotary print ✦ Recycled cotton ✦ Coordinated print ✦ ".repeat(3)}</div></div>`;
+    heroSec.after(sec);
+
+    const copy = $(".wv-copy", sec), word = $(".wv-word", sec), frame = $(".wv-frame", sec), vis = $(".wv-visual", sec);
+    const back = $(".wv-props.back", sec), front = $(".wv-props.front", sec), dots = $$(".wv-dots button", sec), count = $(".wv-count b", sec);
+    const DUR = 7000;
+    let cur = -1, timer = 0, started = false, inView = false, hover = false, busy = false;
+
+    const anim = (el, kf, o) => reduce ? { finished: Promise.resolve(), cancel() {} } : el.animate(kf, o);
+
+    function propEl(kind, w, slot, i) {
+      const el = document.createElement("div");
+      el.className = "wv-prop" + (slot.d < .8 ? " far" : slot.d > 1.3 ? " near" : "");
+      el.style.cssText = `left:${slot.x}%;top:${slot.y}%;--d:${slot.d};--s:${(slot.d * (kind === "swatch" ? 1.25 : kind === "needle" ? 1.3 : 1)).toFixed(2)};--r:${slot.r}deg;--bob:${(5 + (i * 1.7) % 3).toFixed(1)}s;--bd:${(-i * .9).toFixed(1)}s`;
+      const inner = kind === "swatch"
+        ? `<i class="wv-swatch" style="background-image:url('${IMG(w.sw[i % w.sw.length])}');background-position:${POS(w.sw[i % w.sw.length])};clip-path:${PINKED}"></i>`
+        : PROPS[kind](i % 2 ? [w.pal[2], w.pal[1], w.pal[0]] : w.pal);
+      el.innerHTML = `<div class="wv-in"><div class="wv-bob">${inner}</div></div>`;
+      return el;
+    }
+
+    function setWord(text) {
+      const old = [...word.children];
+      old.forEach((s, i) => anim(s, [{ transform: "none", opacity: 1 }, { transform: "translateY(-45%)", opacity: 0 }], { duration: 520, delay: i * 35, easing: "cubic-bezier(.6,0,.8,.4)", fill: "forwards" }).finished.then(() => s.remove()));
+      const row = document.createElement("span"); row.className = "wv-letters";
+      [...text].forEach((ch, i) => {
+        const s = document.createElement("span"); s.textContent = ch; row.append(s);
+        anim(s, [{ transform: "translateY(70%) rotate(4deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 1100, delay: 260 + i * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+      });
+      word.append(row);
+    }
+
+    function setShot(w, dir) {
+      const old = [...frame.children];
+      old.forEach(o => { o.classList.add("leaving"); setTimeout(() => o.remove(), 1100); });
+      const shot = document.createElement("div"); shot.className = "wv-shot";
+      shot.innerHTML = `<img src="${IMG(w.img)}" alt="${w.name}, ${w.kicker.toLowerCase()}" decoding="async"><i class="wv-sheen"></i>`;
+      frame.append(shot);
+      anim(shot, [{ clipPath: dir < 0 ? "inset(100% 0 0 0)" : "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1150, delay: 120, easing: "cubic-bezier(.7,0,.2,1)", fill: "backwards" });
+    }
+
+    function setProps(k, w) {
+      [...back.children, ...front.children].forEach((p, i) => {
+        const r = p.getBoundingClientRect(), vb = vis.getBoundingClientRect();
+        const dx = r.left + r.width / 2 - (vb.left + vb.width / 2), dy = r.top + r.height / 2 - (vb.top + vb.height / 2), m = Math.hypot(dx, dy) || 1;
+        anim(p.firstChild, [{ transform: "none", opacity: 1 }, { transform: `translate(${dx / m * 260}px,${dy / m * 200}px) rotate(${dx > 0 ? 70 : -70}deg) scale(.6)`, opacity: 0 }],
+          { duration: 700, delay: i * 25, easing: "cubic-bezier(.5,0,.9,.5)", fill: "forwards" }).finished.then(() => p.remove());
+      });
+      SLOTS.forEach((slot, i) => {
+        const el = propEl(KINDS[k][i], w, slot, i);
+        (slot.d > 1 ? front : back).append(el);
+        const dx = slot.x - 50, dy = slot.y - 50, m = Math.hypot(dx, dy) || 1;
+        anim(el.firstChild, [{ transform: `translate(${dx / m * 320}px,${dy / m * 240}px) rotate(${dx > 0 ? -90 : 90}deg) scale(.5)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+          { duration: 1300, delay: 380 + i * 70, easing: "cubic-bezier(.18,.9,.28,1.12)", fill: "backwards" });
+      });
+    }
+
+    function setCopy(w, k) {
+      const html = `<p class="wv-kicker"><span>${String(k + 1).padStart(2, "0")}</span>${w.kicker}</p>
+        <h2 class="wv-title">${w.name}</h2>
+        <p class="wv-line">${w.line}</p>
+        <ul class="wv-chips">${w.chips.map(c => `<li>${c}</li>`).join("")}</ul>
+        <a class="wv-cta" href="${BASE}/products.html?c=${w.coll}">Explore the collection <span aria-hidden="true">→</span></a>`;
+      const kids = [...copy.children];
+      if (!kids.length || reduce) { copy.innerHTML = html; }
+      else {
+        kids.forEach((c, i) => anim(c, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-14px)" }], { duration: 320, delay: i * 30, easing: "ease-in", fill: "forwards" }));
+        setTimeout(() => { copy.innerHTML = html; reveal(); }, 380);
+        return;
+      }
+      reveal();
+      function reveal() {
+        [...copy.children].forEach((c, i) => anim(c, [{ opacity: 0, transform: "translateY(26px)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+          { duration: 900, delay: 120 + i * 90, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+      }
+    }
+
+    function show(k, dir = 1) {
+      k = (k + WORLDS.length) % WORLDS.length;
+      if (k === cur || busy) return;
+      busy = true; setTimeout(() => busy = false, reduce ? 0 : 650);
+      const w = WORLDS[k];
+      sec.style.setProperty("--bg", w.bg);
+      sec.style.setProperty("--accent", w.pal[0]);
+      setShot(w, dir); setWord(w.word); setProps(k, w); setCopy(w, k);
+      count.textContent = String(k + 1).padStart(2, "0");
+      dots.forEach((d, i) => { d.setAttribute("aria-selected", i === k); d.classList.toggle("on", i === k); });
+      cur = k;
+      restart();
+    }
+    function restart() {
+      clearTimeout(timer);
+      sec.classList.remove("ticking"); void sec.offsetWidth;
+      if (reduce || !inView || hover || document.hidden) return;
+      sec.classList.add("ticking");
+      timer = setTimeout(() => show(cur + 1, 1), DUR);
+    }
+
+    dots.forEach((d, i) => d.addEventListener("click", () => show(i, i > cur ? 1 : -1)));
+    $$("[data-step]", sec).forEach(b => b.addEventListener("click", () => show(cur + +b.dataset.step, +b.dataset.step)));
+    sec.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1, 1); if (e.key === "ArrowLeft") show(cur - 1, -1); });
+    const stage = $(".wv-stage", sec);
+    stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; restart(); } });
+    stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hover = false; restart(); } sec.style.setProperty("--mx", 0); sec.style.setProperty("--my", 0); });
+    stage.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = stage.getBoundingClientRect();
+      sec.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      sec.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+    let sx = null;
+    vis.addEventListener("pointerdown", e => { sx = e.clientX; });
+    addEventListener("pointerup", e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+    document.addEventListener("visibilitychange", restart);
+
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView && !started) { started = true; show(0); } else restart();
+    }, { threshold: .35 }).observe(sec);
+
+    // scroll: letterbox bars close in while the stage is centred; marquee runs with the scroll
+    const bars = $$(".wv-bar", sec), mq = $(".wv-marquee > div", sec);
+    let st = false;
+    const onScroll = () => {
+      st = false;
+      const r = sec.getBoundingClientRect(), H = innerHeight;
+      if (r.bottom < -50 || r.top > H + 50) return;
+      const off = Math.min(1, Math.abs((r.top + r.height / 2) - H / 2) / (H * .75));
+      sec.style.setProperty("--lb", (1 - off).toFixed(3));
+      sec.style.setProperty("--sy", ((r.top + r.height / 2 - H / 2) / H).toFixed(3));
+      mq.style.transform = `translate3d(${(-((H - r.top) * .35) % (mq.scrollWidth / 3)).toFixed(1)}px,0,0)`;
+    };
+    addEventListener("scroll", () => { if (!st) { st = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+    if (reduce) sec.classList.add("still");
+  }
+
 })();
