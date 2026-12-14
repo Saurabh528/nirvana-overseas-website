@@ -226,7 +226,8 @@ def main():
     # within kitchen textiles, lead with aprons/gloves/pot holders, then the towel sets
     P_sorted = sorted(P, key=lambda p: (order[p["categorySlug"]], p["categorySlug"] == "kitchen-textiles" and p["id"][:3] not in ("mf-", "hp-")))
 
-    v = dict(css=short_hash(SITE / "css/style.css"), js=short_hash(SITE / "js/main.js"), data=short_hash(SITE / "data/products.js"))
+    v = dict(css=short_hash(SITE / "css/style.css"), js=short_hash(SITE / "js/main.js"), data=short_hash(SITE / "data/products.js"),
+             motion_css=short_hash(SITE / "css/motion.css"), motion_js=short_hash(SITE / "js/motion.js"))
     nav = [dict(key="home", label="Home", href="/"), dict(key="about", label="About Us", href="/about.html"),
            dict(key="products", label="Products", href="/products.html",
                 children=[dict(label=c["name"], href=f"/products.html?cat={c['slug']}") for c in cats] + [dict(label="All products", href="/products.html")]),

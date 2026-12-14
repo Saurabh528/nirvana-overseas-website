@@ -1,4 +1,4 @@
-/* Nirvana animation lab, layered on the real pages.
+/* Nirvana Overseas: textile-themed motion, layered on top of main.js.
    Home        loom hero: the Harvest Plaid is woven thread by thread, then becomes the photo
    Fabrics     weave studio: pick a pattern and yarns, watch it woven, request it as a sample
    Catalogue   fold to quote: an added product folds like cloth and flies into the quote list
@@ -11,13 +11,11 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const BASE = window.SITE_BASE || "";
-  const LAB = BASE + "/lab";
   const slow = +new URLSearchParams(location.search).get("slow") || 1;   // ?slow=4 to review motion
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const clamp01 = t => Math.max(0, Math.min(1, t));
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
+  
   /* ================= LOOM ENGINE ================= */
   function shade(hex, amt) {
     const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt * 255)));
@@ -121,7 +119,7 @@
     const base = document.createElement("canvas"), front = document.createElement("canvas");
     base.className = "loom-cloth"; front.className = "loom-front";
     const tag = document.createElement("a");
-    tag.className = "loom-tag"; tag.href = LAB + "/products.html?cat=table-kitchen-sets";
+    tag.className = "loom-tag"; tag.href = BASE + "/products.html?cat=table-kitchen-sets";
     tag.innerHTML = '<span class="loom-state">On the loom</span><b>Harvest Plaid</b><span>Coordinated table &amp; kitchen range</span>';
     heroMedia.append(base, front, tag);
     let stop = () => {};
@@ -133,7 +131,6 @@
         tWarp: 760, tWeave: 2300, onWoven: () => heroMedia.classList.add("woven"), onDone: () => heroMedia.classList.add("revealed") });
     };
     img.complete ? run() : img.addEventListener("load", run, { once: true });
-    window.labReplay = () => { scrollTo({ top: 0, behavior: "smooth" }); run(); };
   }
 
   /* ================= 2. FABRICS: WEAVE STUDIO ================= */
@@ -186,9 +183,9 @@
       const names = st.yarns.slice(0, used);
       $(".studio-spec", sec).textContent = `${P.spec} · ${names.join(", ")}`;
       const brief = `Sample request from the weave studio: ${P.name}, ${P.spec}, yarns ${names.join(" / ")}.`;
-      $("[data-studio-sample]", sec).href = `${LAB}/contact.html?intent=sample&brief=${encodeURIComponent(brief)}`;
+      $("[data-studio-sample]", sec).href = `${BASE}/contact.html?intent=sample&brief=${encodeURIComponent(brief)}`;
       const like = $("[data-studio-like]", sec);
-      like.href = `${LAB}/${P.like[1]}`; like.textContent = `See it in our range: ${P.like[0]}`;
+      like.href = `${BASE}/${P.like[1]}`; like.textContent = `See it in our range: ${P.like[0]}`;
       if (!rew) return;
       clearTimeout(timer);
       timer = setTimeout(() => {                                  // short pause so quick clicking doesn't restart it constantly
@@ -357,10 +354,4 @@
     });
   }
 
-  /* ================= TEST-SITE TOOLBAR ================= */
-  const bar = document.createElement("div");
-  bar.className = "lab-bar";
-  bar.innerHTML = `Animation test site${window.labReplay ? '<button type="button" data-replay>Replay weave</button>' : ""}<a href="${esc(location.pathname.replace("/lab/", "/") + location.search)}">Exit test</a>`;
-  document.body.append(bar);
-  const rb = $("[data-replay]", bar); rb && rb.addEventListener("click", window.labReplay);
 })();

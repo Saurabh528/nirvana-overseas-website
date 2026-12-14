@@ -1,4 +1,4 @@
-/* Nirvana animation lab: styles for lab.js. Loaded after css/style.css. */
+/* Nirvana Overseas: styles for js/motion.js. Loaded after css/style.css. */
 
 /* ============ 1. LOOM HERO ============ */
 .hero-media.loom { position: relative; isolation: isolate; }
@@ -124,12 +124,5 @@
   transition: clip-path .6s steps(14, end); }
 .form-seam.done span { color: var(--olive); font-weight: 500; }
 .form-seam.done .form-seam-track i { background: repeating-linear-gradient(90deg, var(--olive) 0 8px, transparent 8px 13px); }
-
-/* ============ test-site toolbar ============ */
-.lab-bar { position: fixed; z-index: 100; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center;
-  padding: 8px 8px 8px 14px; background: var(--ink); color: #f2efe6; font-size: 13px; border-radius: 30px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
-.lab-bar button, .lab-bar a { font: inherit; color: var(--ink); background: #f2efe6; border: 0; border-radius: 20px; padding: 6px 12px; cursor: pointer; }
-.lab-bar a { background: transparent; color: #f2efe6; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) { .seam i, .form-seam-track i { transition: none; } .seam i { clip-path: none; } }
