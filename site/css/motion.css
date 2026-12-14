@@ -286,7 +286,7 @@
 @media (max-width: 899px) { .wv-prop:nth-child(n+4) { display: none; } .wv-props.back .wv-prop:nth-child(3) { display: none; } .wv-copy { max-width: none; order: 2; margin-top: 8px; } .wv-visual { order: 1; margin: 0 0 6px; height: clamp(380px, 118vw, 560px); } .wv-nav { order: 3; } .wv-title { font-size: 44px; margin-bottom: 14px; } .wv-line { font-size: 15px; } .wv-chips { margin-bottom: 22px; } .wv-letters { font-size: 30vw; } .wv-arrows { display: none; } .wv-dots { gap: 8px; } .wv-dots button { width: 32px; height: 32px; } .wv-dots svg { inset: -4px; width: 40px; height: 40px; } }
 
 /* ============ FIBRE TO FINISHED (scroll-scrubbed journey) ============ */
-.journey { position: relative; height: 720vh; background: radial-gradient(90% 70% at 50% 46%, #fbf8f2, #ebe4d8); }
+.journey { position: relative; height: 400vh; background: radial-gradient(90% 70% at 50% 46%, #fbf8f2, #ebe4d8); }
 .jr-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .jr-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
 .jr-kicker { position: absolute; top: 104px; left: var(--gutter); margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
@@ -308,8 +308,8 @@
 .jr-hint { letter-spacing: .14em; text-transform: uppercase; font-size: 11px; transition: opacity .4s; }
 .journey.scrolled .jr-hint { opacity: 0; }
 @media (max-width: 899px) {
-  .journey { height: 640vh; }
-  .jr-kicker { top: 88px; }
+  .journey { height: 380vh; } .journey.as-hero { height: 420vh; }
+  .jr-kicker { display: none; }
   .jr-ch, .jr-ch.left, .jr-ch.right { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 72px; }
   .jr-h { font-size: 38px; margin-bottom: 12px; } .jr-h br { display: none; }
   .jr-ch p { font-size: 14.5px; line-height: 1.55; max-width: none; }
@@ -319,7 +319,7 @@
 
 /* journey as the home opening */
 .topbar { position: relative; z-index: 41; }
-.journey.as-hero { height: 820vh; }
+.journey.as-hero { height: 450vh; }
 .jr-intro { position: absolute; left: var(--gutter); top: 52%; width: min(42vw, 600px); z-index: 2; }
 .jr-intro .hero-copy { padding: 0; }
 .jr-intro .hero-copy h1 { font-size: clamp(48px, 5.4vw, 86px); max-width: 12ch; }

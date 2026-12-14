@@ -794,12 +794,12 @@
         lift(); addEventListener("resize", lift);
       } else capsHead.after(sec);
       const introEl = $(".jr-intro", sec), kickerEl = $(".jr-kicker", sec), railEl = $(".jr-rail", sec);
-      const U0 = INTRO ? -.8 : 0;   // the scroll range starts with the opening view on the home page
+      const U0 = INTRO ? -.45 : 0;   // the scroll range starts with the opening view on the home page
 
       const cv = $(".jr-cv", sec), ctx = cv.getContext("2d"), photo = $(".jr-photo", sec);
       const chs = $$(".jr-ch", sec), countB = $(".jr-count b", sec), nameEl = $(".jr-name", sec);
       const fab = document.createElement("canvas"), fx2 = fab.getContext("2d");
-      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, cx0 = 0, cy0 = 0, mob = false, now = 0;
+      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, cx0 = 0, cy0 = 0, cyI = 0, mob = false, now = 0;
       const t0 = performance.now();
 
       const seg = (u, a, b) => clamp01((u - a) / (b - a));
@@ -820,8 +820,16 @@
         const r = cv.getBoundingClientRect();
         W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
         mob = r.width < 900;
-        S = mob ? Math.min(W * .66, H * .4) : Math.min(W * .3, H * .56);
-        cx0 = W / 2; cy0 = mob ? H * .36 : H * .5;
+        // fit the whole scene (cones on top, chips and tag below) into the space the menu and the words leave free
+        const hdr = ($(".site-header")?.offsetHeight || 70) * dpr;
+        const top = hdr + (mob ? 12 : 28) * dpr;
+        const chTop = Math.min(...chs.map(c => c.offsetTop)) * dpr;
+        const bottom = mob ? chTop - 14 * dpr : H - 66 * dpr;
+        const avail = Math.max(120 * dpr, bottom - top);
+        S = Math.min(W * (mob ? .72 : .3), avail / 1.66);
+        cy0 = top + (avail - 1.6 * S) / 2 + .84 * S;
+        if (INTRO && mob) { const it = $(".jr-intro", sec).offsetTop * dpr; cyI = (top + it) / 2 - .24 * S; }
+        cx0 = W / 2;
         fab.width = fab.height = Math.max(2, Math.round(S * .9));
       }
 
@@ -934,7 +942,7 @@
         ctx.clearRect(0, 0, W, H);
         const side = u < .5 ? 1 : Math.cos(Math.PI * (u - .5));
         cx = mob ? cx0 : cx0 + side * W * .085;
-        cy = mob && INTRO ? lerp(H * .25, cy0, io(seg(u, -.35, .15))) : cy0;
+        cy = mob && INTRO ? lerp(cyI, cy0, io(seg(u, -.3, .15))) : cy0;
         {
           const F = S * .9, m = F * .07;
           Object.assign(photo.style, { width: `${(F - 2 * m) / dpr}px`, left: `${cx / dpr}px`, top: `${(cy + S * .06) / dpr}px` });
@@ -1117,10 +1125,10 @@
           el.style.pointerEvents = o > .6 ? "auto" : "none";
         });
         if (introEl) {
-          const o = clamp01(-u * 3.2 - .1);
+          const o = clamp01(-u * 4.5 - .1);
           introEl.style.opacity = o; introEl.style.transform = `translateY(calc(${mob ? 0 : -50}% + ${(-Math.max(0, u - U0) * 40).toFixed(1)}px))`;
           introEl.style.pointerEvents = o > .5 ? "auto" : "none"; introEl.style.visibility = o > 0 ? "visible" : "hidden";
-          $(".jr-cue", sec).style.opacity = clamp01(-u * 4 - 1.6);
+          $(".jr-cue", sec).style.opacity = clamp01(-u * 6 - 1.4);
           const ro = clamp01((u + .25) * 3);
           kickerEl.style.opacity = ro; railEl.style.setProperty("--ro", ro);
         }
