@@ -108,9 +108,10 @@
     Emerald: "#2f5e46", Sage: "#8a9a7b", Navy: "#34414f", Indigo: "#3b4a7a", Cocoa: "#6b4a3a", Charcoal: "#3a3a3a",
   };
 
-  /* ================= 1. HOME: LOOM HERO ================= */
+  /* ================= 1. HOME: LOOM HERO (only if the journey is not the opening) ================= */
+  const JHERO = !!$(".hero .hero-copy");   // the fibre-to-finished journey becomes the home opening
   const heroMedia = $(".hero .hero-media");
-  if (heroMedia && $("img", heroMedia) && !reduce) {
+  if (heroMedia && $("img", heroMedia) && !reduce && !JHERO) {
     const img = $("img", heroMedia), C = YARN;
     const SETT = [[C.Ecru, 4], [C.Rust, 2], [C.Ecru, 2], [C.Rust, 6], [C.White, 1], [C.Wine, 2], [C.Ecru, 3],
       [C.Navy, 9], ["#56606b", 1], [C.Mustard, 3], [C.Ecru, 3], [C.Rust, 2], [C.Ecru, 5], [C.Navy, 2], [C.White, 3], [C.Mustard, 2], [C.Ecru, 3]];
@@ -756,9 +757,10 @@
 
   /* ================= FIBRE TO FINISHED PIECE: a scroll-scrubbed making-of ================= */
   {
-    const capsHome = $(".numbered")?.closest("section");
+    const heroHome = $(".hero");
     const capsHead = /\/capabilities\.html$/.test(location.pathname) && $("main .page-head");
-    if (capsHome || capsHead) {
+    if (heroHome || capsHead) {
+      const INTRO = !!heroHome;
       const CH = [
         { n: "Fibre", h: "It starts <br>as <em>fibre.</em>", p: "Cotton and recycled cotton, chosen for how the finished piece has to feel, wash and wear." },
         { n: "Yarn", h: "Spun, then <br>dyed to <br><em>your shade.</em>", p: "For checks, stripes and herringbones the yarn is dyed before weaving, so the colour runs right through the cloth." },
@@ -779,12 +781,26 @@
           <a class="link" href="${BASE}/products.html?c=kitchen-table-coordinates">See Harvest Plaid</a></div>` : ""}</div>`).join("")}
         <div class="jr-rail" aria-hidden="true"><span class="jr-count"><b>01</b> / 06</span><span class="jr-name">Fibre</span><i><b></b></i><span class="jr-hint">Scroll</span></div>
       </div>`;
-      if (capsHome) capsHome.before(sec); else capsHead.after(sec);
+      if (INTRO) {
+        sec.classList.add("as-hero");
+        const intro = document.createElement("div"); intro.className = "jr-intro";
+        intro.append($(".hero-copy", heroHome));
+        const cue = document.createElement("p"); cue.className = "jr-cue"; cue.setAttribute("aria-hidden", "true");
+        cue.innerHTML = "Scroll to watch a cushion being made <i></i>";
+        $(".jr-pin", sec).append(intro, cue);
+        heroHome.replaceWith(sec);
+        // start the stage at the very top of the page, behind the top bar and the sticky menu, so the first view is centred
+        const lift = () => { sec.style.marginTop = "0px"; sec.style.marginTop = `-${Math.round(sec.getBoundingClientRect().top + scrollY)}px`; };
+        lift(); addEventListener("resize", lift);
+      } else capsHead.after(sec);
+      const introEl = $(".jr-intro", sec), kickerEl = $(".jr-kicker", sec), railEl = $(".jr-rail", sec);
+      const U0 = INTRO ? -.8 : 0;   // the scroll range starts with the opening view on the home page
 
       const cv = $(".jr-cv", sec), ctx = cv.getContext("2d"), photo = $(".jr-photo", sec);
       const chs = $$(".jr-ch", sec), countB = $(".jr-count b", sec), nameEl = $(".jr-name", sec);
       const fab = document.createElement("canvas"), fx2 = fab.getContext("2d");
-      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, mob = false;
+      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, cx0 = 0, cy0 = 0, mob = false, now = 0;
+      const t0 = performance.now();
 
       const seg = (u, a, b) => clamp01((u - a) / (b - a));
       const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -805,10 +821,8 @@
         W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
         mob = r.width < 900;
         S = mob ? Math.min(W * .66, H * .4) : Math.min(W * .3, H * .56);
-        cx = W / 2; cy = mob ? H * .36 : H * .5;
+        cx0 = W / 2; cy0 = mob ? H * .36 : H * .5;
         fab.width = fab.height = Math.max(2, Math.round(S * .9));
-        const F = S * .9, m = F * .07;
-        Object.assign(photo.style, { width: `${(F - 2 * m) / dpr}px`, left: `${cx / dpr}px`, top: `${(cy + S * .06) / dpr}px` });
       }
 
       /* ---- pieces ---- */
@@ -918,6 +932,14 @@
       /* ---- the scene as a function of u (0..6) ---- */
       function draw(u) {
         ctx.clearRect(0, 0, W, H);
+        const side = u < .5 ? 1 : Math.cos(Math.PI * (u - .5));
+        cx = mob ? cx0 : cx0 + side * W * .085;
+        cy = mob && INTRO ? lerp(H * .25, cy0, io(seg(u, -.35, .15))) : cy0;
+        {
+          const F = S * .9, m = F * .07;
+          Object.assign(photo.style, { width: `${(F - 2 * m) / dpr}px`, left: `${cx / dpr}px`, top: `${(cy + S * .06) / dpr}px` });
+        }
+        const grow = INTRO ? io(clamp01((now - t0) / 1600)) : 1, idle = Math.max(0, 1 - Math.max(0, u) * 1.4);
         const F = S * .9, fxL = cx - F / 2, fyT = cy + S * .06 - F / 2, c = F / N;
 
         // 1. fibre: the boll's fibres are drawn out and twisted into a strand
@@ -929,12 +951,12 @@
         if (bAl > 0) {
           ctx.save(); ctx.globalAlpha = .16 * bAl; ctx.fillStyle = "#3a2a1a";
           ctx.beginPath(); ctx.ellipse(bx, by + R * 1.35, R * 1.1, R * .14, 0, 0, 7); ctx.fill(); ctx.restore();
-          boll(bx, by, R * (1 - e * .12), bAl);
-          ctx.save(); ctx.globalAlpha = bAl * .75; ctx.strokeStyle = "#d8ccb4"; ctx.lineCap = "round";
+          boll(bx, by + (1 - grow) * S * .15, R * (1 - e * .12) * (.6 + .4 * grow), bAl * grow);
+          ctx.save(); ctx.globalAlpha = bAl * .75 * grow; ctx.strokeStyle = "#d8ccb4"; ctx.lineCap = "round";
           FIB.forEach(f => {
             const sx = bx + Math.cos(f.a) * f.r * R * .9, sy = by + Math.sin(f.a) * f.r * R * .7 - R * .15;
             const ex = bx, ey = conv, len = Math.min(1, .12 + e * 1.1 + f.s * .1);
-            const kx = (sx + ex) / 2 + f.b * R * (1 - e) * 1.2, ky = (sy + ey) / 2;
+            const kx = (sx + ex) / 2 + f.b * R * (1 - e) * 1.2 + Math.sin(now / 900 + f.s * 9) * R * .16 * idle, ky = (sy + ey) / 2;
             ctx.lineWidth = f.w * dpr; ctx.beginPath(); ctx.moveTo(sx, sy);
             for (let t = .1; t <= len + .001; t += .1) { const a = 1 - t; ctx.lineTo(a * a * sx + 2 * a * t * kx + t * t * ex, a * a * sy + 2 * a * t * ky + t * t * ey); }
             ctx.stroke();
@@ -1074,35 +1096,46 @@
       }
 
       /* ---- scroll drives u; smoothed so the scrub feels like film ---- */
-      let target = 0, shown = -1, raf = 0, lastK = -1;
+      let target = 0, shown = null, raf = 0, lastK = -1, inView = true;
+      new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) kick(); }).observe(sec);
       function readScroll() {
         const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-        target = clamp01(-r.top / span) * 6;
+        target = U0 + clamp01(-r.top / span) * (6 - U0);
       }
       function tick() {
         raf = 0;
         const d = target - shown;
-        shown = Math.abs(d) < .002 || reduce || shown < 0 ? target : shown + d * .16;
+        now = performance.now();
+        shown = Math.abs(d) < .002 || reduce || shown === null ? target : shown + d * .16;
         draw(shown);
         const u = shown;
         chs.forEach((el, i) => {
           const dist = u - (i + .5);
           let o = clamp01((.5 - Math.abs(dist)) * 4.2);
-          if (i === 0 && u < .5) o = 1; if (i === CH.length - 1 && u > 5.5) o = 1;
+          if (i === 0 && u < .5) o = INTRO ? clamp01((u + .2) * 3) : 1; if (i === CH.length - 1 && u > 5.5) o = 1;
           el.style.opacity = o; el.style.transform = `translateY(calc(${mob ? 0 : -50}% + ${(-dist * 46).toFixed(1)}px))`;
           el.style.pointerEvents = o > .6 ? "auto" : "none";
         });
-        const k = Math.min(5, Math.floor(u));
+        if (introEl) {
+          const o = clamp01(-u * 3.2 - .1);
+          introEl.style.opacity = o; introEl.style.transform = `translateY(calc(${mob ? 0 : -50}% + ${(-Math.max(0, u - U0) * 40).toFixed(1)}px))`;
+          introEl.style.pointerEvents = o > .5 ? "auto" : "none"; introEl.style.visibility = o > 0 ? "visible" : "hidden";
+          $(".jr-cue", sec).style.opacity = clamp01(-u * 4 - 1.6);
+          const ro = clamp01((u + .25) * 3);
+          kickerEl.style.opacity = ro; railEl.style.setProperty("--ro", ro);
+        }
+        const k = Math.max(0, Math.min(5, Math.floor(u)));
         if (k !== lastK) { lastK = k; countB.textContent = String(k + 1).padStart(2, "0"); nameEl.textContent = CH[k].n; }
-        sec.style.setProperty("--p", (u / 6).toFixed(4));
-        sec.classList.toggle("scrolled", u > .08);
-        if (shown !== target) raf = requestAnimationFrame(tick);
+        sec.style.setProperty("--p", clamp01(u / 6).toFixed(4));
+        sec.classList.toggle("scrolled", u > U0 + .08);
+        const breathing = INTRO && inView && !reduce && u < .75;
+        if (shown !== target || breathing) raf = requestAnimationFrame(tick);
       }
       const kick = () => { readScroll(); if (!raf) raf = requestAnimationFrame(tick); };
       addEventListener("scroll", kick, { passive: true });
-      addEventListener("resize", () => { size(); shown = -1; kick(); });
+      addEventListener("resize", () => { size(); shown = null; kick(); });
       size(); kick();
-      document.fonts && document.fonts.ready.then(() => { shown = -1; kick(); });
+      document.fonts && document.fonts.ready.then(() => { shown = null; kick(); });
     }
   }
 
