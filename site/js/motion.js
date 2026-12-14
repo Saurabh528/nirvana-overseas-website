@@ -754,4 +754,356 @@
     if (reduce) sec.classList.add("still");
   }
 
+  /* ================= FIBRE TO FINISHED PIECE: a scroll-scrubbed making-of ================= */
+  {
+    const capsHome = $(".numbered")?.closest("section");
+    const capsHead = /\/capabilities\.html$/.test(location.pathname) && $("main .page-head");
+    if (capsHome || capsHead) {
+      const CH = [
+        { n: "Fibre", h: "It starts <br>as <em>fibre.</em>", p: "Cotton and recycled cotton, chosen for how the finished piece has to feel, wash and wear." },
+        { n: "Yarn", h: "Spun, then <br>dyed to <br><em>your shade.</em>", p: "For checks, stripes and herringbones the yarn is dyed before weaving, so the colour runs right through the cloth." },
+        { n: "Weave", h: "Woven, <br><em>thread by <br>thread.</em>", p: "Warp and weft set to the design: plain weave, herringbone, waffle or handloom." },
+        { n: "Colour", h: "Coloured <br>to <em>your <br>brief.</em>", p: "Any design can be adapted in colour, size, fabric and finish for your range, then sampled for your sign-off." },
+        { n: "Make", h: "Cut, sewn <br>and <em>finished.</em>", p: "Panels are cut, stitched and finished with the trims the design calls for: tassels, embroidery, zips." },
+        { n: "Ship", h: "Checked, <br>tagged, <br><em>shipped.</em>", p: "Every piece is inspected before packing, finished with your labels and tags, and shipped from Noida.", cta: 1 },
+      ];
+      const sec = document.createElement("section");
+      sec.className = "journey";
+      sec.setAttribute("aria-label", "How a piece is made, from fibre to finished product");
+      sec.innerHTML = `<div class="jr-pin">
+        <canvas class="jr-cv" aria-hidden="true"></canvas>
+        <figure class="jr-photo"><img src="${BASE}/assets/products/hp-cushion-scene-lg.webp" alt="The finished Harvest Plaid cushion" loading="lazy" decoding="async"></figure>
+        <p class="jr-kicker">From fibre to finished piece</p>
+        ${CH.map((c, i) => `<div class="jr-ch ${i % 2 ? "right" : "left"}"><span class="jr-no">${String(i + 1).padStart(2, "0")} · ${c.n}</span>
+          <h2 class="jr-h">${c.h}</h2><p>${c.p}</p>${c.cta ? `<div class="jr-cta"><a class="btn btn-primary" href="${BASE}/contact.html">Start your brief</a>
+          <a class="link" href="${BASE}/products.html?c=kitchen-table-coordinates">See Harvest Plaid</a></div>` : ""}</div>`).join("")}
+        <div class="jr-rail" aria-hidden="true"><span class="jr-count"><b>01</b> / 06</span><span class="jr-name">Fibre</span><i><b></b></i><span class="jr-hint">Scroll</span></div>
+      </div>`;
+      if (capsHome) capsHome.before(sec); else capsHead.after(sec);
+
+      const cv = $(".jr-cv", sec), ctx = cv.getContext("2d"), photo = $(".jr-photo", sec);
+      const chs = $$(".jr-ch", sec), countB = $(".jr-count b", sec), nameEl = $(".jr-name", sec);
+      const fab = document.createElement("canvas"), fx2 = fab.getContext("2d");
+      let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, mob = false;
+
+      const seg = (u, a, b) => clamp01((u - a) / (b - a));
+      const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const lerp = (a, b, t) => a + (b - a) * t;
+      let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const FIB = Array.from({ length: 80 }, () => ({ a: rnd() * Math.PI * 2, r: .2 + rnd() * .8, b: (rnd() - .5) * 2, w: .5 + rnd() * .9, s: rnd() }));
+
+      // plaid sett and three colourways
+      const N = 64;
+      const SETT = [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 2, 2, 2, 0, 0, 0, 3, 3, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+      const sett = i => { const m = SETT.length * 2 - 2, k = i % m; return SETT[k < SETT.length ? k : m - k]; };
+      const PALS = [["#efe6d4", "#b5432f", "#2f4a5c", "#d69a2d"], ["#eef0f2", "#2e4277", "#1c2a44", "#9fb3c8"], ["#f3f0e6", "#1f8a5e", "#0e3b2d", "#c9a64a"]];
+      const NAMES = ["Harvest", "Indigo", "Emerald"];
+
+      function size() {
+        dpr = Math.min(2, devicePixelRatio || 1);
+        const r = cv.getBoundingClientRect();
+        W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
+        mob = r.width < 900;
+        S = mob ? Math.min(W * .66, H * .4) : Math.min(W * .3, H * .56);
+        cx = W / 2; cy = mob ? H * .36 : H * .5;
+        fab.width = fab.height = Math.max(2, Math.round(S * .9));
+        const F = S * .9, m = F * .07;
+        Object.assign(photo.style, { width: `${(F - 2 * m) / dpr}px`, left: `${cx / dpr}px`, top: `${(cy + S * .06) / dpr}px` });
+      }
+
+      /* ---- pieces ---- */
+      function boll(x, y, R, al) {
+        if (al <= 0) return;
+        ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y);
+        ctx.fillStyle = "#6b4a2f";
+        [-2.3, -1.55, -.85, -.15].forEach(a0 => {
+          const a = a0 + Math.PI; ctx.beginPath(); ctx.moveTo(0, R * .35);
+          ctx.quadraticCurveTo(Math.cos(a - .5) * R * .9, R * .35 - Math.sin(a - .5) * R * .9 * -1, Math.cos(a) * R * 1.15, R * .35 + Math.sin(a) * -R * 1.15 * -1);
+          ctx.quadraticCurveTo(Math.cos(a + .5) * R * .9, R * .35 + Math.sin(a + .5) * R * .9, 0, R * .35); ctx.fill();
+        });
+        [[-.55, .05], [.55, .05], [0, -.48], [-.3, .38], [.3, .38]].forEach(([ox, oy]) => {
+          const g = ctx.createRadialGradient(ox * R - R * .15, oy * R - R * .2, R * .05, ox * R, oy * R, R * .6);
+          g.addColorStop(0, "#fffdf8"); g.addColorStop(1, "#e2d9c8");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox * R, oy * R, R * .56, 0, 7); ctx.fill();
+        });
+        ctx.restore();
+      }
+      function rope(x, y0, y1, w, al, twist) {
+        if (al <= 0 || y0 <= y1) return;
+        ctx.save(); ctx.globalAlpha = al; ctx.lineCap = "round";
+        ctx.strokeStyle = "#d9cdb6"; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+        ctx.strokeStyle = "rgba(120,100,70,.45)"; ctx.lineWidth = w * .28;
+        const step = w * 1.6;
+        for (let y = y0; y > y1; y -= step) { ctx.beginPath(); ctx.moveTo(x - w / 2, y + ((twist * step) % step)); ctx.lineTo(x + w / 2, y - step * .6 + ((twist * step) % step)); ctx.stroke(); }
+        ctx.restore();
+      }
+      function cone(x, y, s, wind, dye, col, al) {
+        if (al <= 0) return;
+        const h = S * .62 * s, y0 = y - h / 2, y1 = y + h / 2;
+        const tw = S * .04 * s, bw = S * .1 * s, gw = S * .045 * s * wind;
+        const half = yy => lerp(tw, bw, (yy - y0) / h) + gw * (.35 + .65 * (yy - y0) / h);
+        ctx.save(); ctx.globalAlpha = al;
+        ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.beginPath(); ctx.ellipse(x, y1 + h * .04, bw * 1.5, h * .035, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "#d8c29a"; ctx.beginPath(); ctx.moveTo(x - tw * .8, y0 - h * .06); ctx.lineTo(x + tw * .8, y0 - h * .06); ctx.lineTo(x + bw, y1); ctx.lineTo(x - bw, y1); ctx.closePath(); ctx.fill();
+        if (wind > 0) {
+          ctx.beginPath(); ctx.moveTo(x - half(y0), y0);
+          for (let yy = y0; yy <= y1; yy += h / 30) ctx.lineTo(x + half(yy), yy);
+          for (let yy = y1; yy >= y0; yy -= h / 30) ctx.lineTo(x - half(yy), yy);
+          ctx.closePath(); ctx.save(); ctx.clip();
+          ctx.fillStyle = "#eee5d3"; ctx.fillRect(x - S, y0, S * 2, h);
+          if (dye > 0) {
+            const dy = y1 - dye * h * 1.05;
+            ctx.fillStyle = col; ctx.fillRect(x - S, dy, S * 2, y1 - dy);
+            const g = ctx.createLinearGradient(0, dy - h * .06, 0, dy + h * .02); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, col);
+            ctx.fillStyle = g; ctx.fillRect(x - S, dy - h * .06, S * 2, h * .08);
+          }
+          ctx.strokeStyle = "rgba(0,0,0,.13)"; ctx.lineWidth = Math.max(1, dpr * .8);
+          for (let yy = y0 + 2; yy < y1; yy += Math.max(2.5 * dpr, h / 60)) { ctx.beginPath(); ctx.moveTo(x - half(yy), yy); ctx.quadraticCurveTo(x, yy + h * .012, x + half(yy), yy); ctx.stroke(); }
+          const g2 = ctx.createLinearGradient(x - bw * 1.6, 0, x + bw * 1.6, 0);
+          g2.addColorStop(0, "rgba(0,0,0,.28)"); g2.addColorStop(.42, "rgba(255,255,255,.18)"); g2.addColorStop(1, "rgba(0,0,0,.3)");
+          ctx.fillStyle = g2; ctx.fillRect(x - S, y0, S * 2, h);
+          ctx.restore();
+        }
+        ctx.restore();
+        return { top: y0, bot: y1, half };
+      }
+      function renderFabric(warp, rows, palOf) {
+        const F = fab.width, c = F / N;
+        fx2.clearRect(0, 0, F, F);
+        for (let i = 0; i < N; i++) {
+          const P = PALS[palOf(i)];
+          fx2.fillStyle = P[sett(i)];
+          const wovenH = Math.min(warp * F, Math.floor(rows) * c);
+          fx2.fillRect(i * c, 0, c, wovenH);
+          fx2.fillRect(i * c + c * .18, wovenH, c * .64, Math.max(0, warp * F - wovenH));
+          fx2.fillStyle = "rgba(0,0,0,.1)"; fx2.fillRect(i * c + c * .82, 0, c * .18, warp * F);
+        }
+        const R = Math.floor(rows), part = rows - R;
+        for (let j = 0; j < Math.min(N, R + 1); j++) {
+          const lim = j < R ? N : Math.floor(part * N);
+          for (let i = 0; i < lim; i++) {
+            if ((i + j) % 4 >= 2) continue;
+            const P = PALS[palOf(i)];
+            fx2.fillStyle = P[sett(j)]; fx2.fillRect(i * c, j * c, c, c);
+            fx2.fillStyle = "rgba(255,255,255,.12)"; fx2.fillRect(i * c, j * c, c, c * .2);
+            fx2.fillStyle = "rgba(0,0,0,.12)"; fx2.fillRect(i * c, j * c + c * .8, c, c * .2);
+          }
+        }
+      }
+      function perimeterPath(x0, y0, x1, y1, t) {
+        const w = x1 - x0, h = y1 - y0, L = 2 * (w + h); let d = t * L;
+        const pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
+        ctx.beginPath(); ctx.moveTo(x0, y0); let head = [x0, y0];
+        for (let k = 0; k < 4 && d > 0; k++) {
+          const [ax, ay] = pts[k], [bx, by] = pts[k + 1], len = Math.hypot(bx - ax, by - ay), f = Math.min(1, d / len);
+          head = [ax + (bx - ax) * f, ay + (by - ay) * f]; ctx.lineTo(...head); d -= len;
+        }
+        return head;
+      }
+      function cushionPath(x0, y0, x1, y1, b) {
+        const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+        ctx.beginPath(); ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(mx, y0 + b, x1, y0); ctx.quadraticCurveTo(x1 - b, my, x1, y1);
+        ctx.quadraticCurveTo(mx, y1 - b, x0, y1); ctx.quadraticCurveTo(x0 + b, my, x0, y0); ctx.closePath();
+      }
+      function tassel(x, y, ang, len, al) {
+        if (len <= 0) return;
+        ctx.save(); ctx.globalAlpha *= al; ctx.translate(x, y); ctx.rotate(ang);
+        ctx.fillStyle = "#b5432f"; ctx.beginPath(); ctx.arc(0, len * .12, len * .12, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#c99a3e"; ctx.lineWidth = Math.max(1, dpr * 1.3); ctx.lineCap = "round";
+        for (let k = -5; k <= 5; k++) { ctx.beginPath(); ctx.moveTo(k * len * .018, len * .22); ctx.lineTo(k * len * .045, len); ctx.stroke(); }
+        ctx.restore();
+      }
+
+      /* ---- the scene as a function of u (0..6) ---- */
+      function draw(u) {
+        ctx.clearRect(0, 0, W, H);
+        const F = S * .9, fxL = cx - F / 2, fyT = cy + S * .06 - F / 2, c = F / N;
+
+        // 1. fibre: the boll's fibres are drawn out and twisted into a strand
+        const R = S * .2, bx = cx, by0 = cy + S * .2;
+        const drop = io(seg(u, 1.0, 1.4)), bAl = 1 - drop;
+        const by = by0 + drop * S * .9;
+        const e = io(seg(u, .12, 1));
+        const conv = by - R * .9 - e * S * .32;
+        if (bAl > 0) {
+          ctx.save(); ctx.globalAlpha = .16 * bAl; ctx.fillStyle = "#3a2a1a";
+          ctx.beginPath(); ctx.ellipse(bx, by + R * 1.35, R * 1.1, R * .14, 0, 0, 7); ctx.fill(); ctx.restore();
+          boll(bx, by, R * (1 - e * .12), bAl);
+          ctx.save(); ctx.globalAlpha = bAl * .75; ctx.strokeStyle = "#d8ccb4"; ctx.lineCap = "round";
+          FIB.forEach(f => {
+            const sx = bx + Math.cos(f.a) * f.r * R * .9, sy = by + Math.sin(f.a) * f.r * R * .7 - R * .15;
+            const ex = bx, ey = conv, len = Math.min(1, .12 + e * 1.1 + f.s * .1);
+            const kx = (sx + ex) / 2 + f.b * R * (1 - e) * 1.2, ky = (sy + ey) / 2;
+            ctx.lineWidth = f.w * dpr; ctx.beginPath(); ctx.moveTo(sx, sy);
+            for (let t = .1; t <= len + .001; t += .1) { const a = 1 - t; ctx.lineTo(a * a * sx + 2 * a * t * kx + t * t * ex, a * a * sy + 2 * a * t * ky + t * t * ey); }
+            ctx.stroke();
+          });
+          ctx.restore();
+          rope(bx, conv, conv - e * S * .5, 5 * dpr, bAl * e, u * 6);
+        }
+
+        // 2. yarn: a cone winds up, is dyed, then joins two more
+        const wind = io(seg(u, 1.05, 1.6)), dye = io(seg(u, 1.55, 1.95));
+        const move = io(seg(u, 1.95, 2.35));
+        const coneY = lerp(cy + S * .02, fyT - S * .3, move), sc = lerp(1, .42, move);
+        const coneAl = seg(u, .98, 1.1) * (1 - seg(u, 3.05, 3.3));
+        const spread = S * .36;
+        if (coneAl > 0) {
+          [-1, 1].forEach((sd, k) => {
+            const ox = cx + sd * lerp(W * .6, spread, move);
+            cone(ox, coneY, sc, 1, 1, k ? PALS[0][3] : PALS[0][2], coneAl * move);
+          });
+          const g = cone(cx, coneY, sc, wind, dye, PALS[0][1], coneAl);
+          if (wind > 0 && wind < 1) {
+            const yy = g.top + (g.bot - g.top) * (.5 + .42 * Math.sin(wind * 38));
+            ctx.save(); ctx.strokeStyle = "#cbbd9f"; ctx.lineWidth = 1.6 * dpr; ctx.beginPath();
+            ctx.moveTo(cx - S * .9, cy + S * .75); ctx.quadraticCurveTo(cx - S * .5, yy + S * .2, cx - g.half(yy), yy); ctx.stroke(); ctx.restore();
+          }
+        }
+
+        // 3. weave: warp drops from the cones, weft fills row by row
+        const warp = io(seg(u, 2.3, 2.6)), rows = seg(u, 2.55, 3.25) * N;
+        if (warp > 0) {
+          const w1 = io(seg(u, 3.35, 3.6)), w2 = io(seg(u, 3.7, 3.95)), w3 = io(seg(u, 4.0, 4.2));
+          const palOf = i => { const x = (i + .5) / N; let k = 0; if (x < w1) k = 1; if (x < w2) k = 2; if (x < w3) k = 0; return k; };
+          renderFabric(warp, rows, palOf);
+
+          // threads from cones to the warp
+          const thr = (1 - seg(u, 2.95, 3.25)) * warp;
+          if (thr > 0) {
+            ctx.save(); ctx.globalAlpha = thr * .7; ctx.lineWidth = Math.max(1, dpr * .9);
+            for (let i = 0; i < N; i++) {
+              const s = sett(i); if (!s) continue;
+              const ox = s === 1 ? cx : cx + (s === 2 ? -spread : spread);
+              ctx.strokeStyle = PALS[0][s]; ctx.beginPath(); ctx.moveTo(ox, coneY + S * .13); ctx.lineTo(fxL + (i + .5) * c, fyT); ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // 5. make: cut, trim, seam, puff, tassels
+          const cut = seg(u, 4.3, 4.55), trim = io(seg(u, 4.55, 4.72)), seam = seg(u, 4.72, 4.95), puff = io(seg(u, 4.95, 5.15)), tas = io(seg(u, 5.05, 5.25));
+          const m = F * .07, x0 = fxL + m, y0 = fyT + m, x1 = fxL + F - m, y1 = fyT + F - m;
+          const fade = 1 - io(seg(u, 5.7, 5.95));
+          ctx.save(); ctx.globalAlpha = fade;
+          // shadow
+          ctx.save(); ctx.globalAlpha = fade * (.14 + puff * .12); ctx.fillStyle = "#2a2018";
+          ctx.beginPath(); ctx.ellipse(cx, fyT + F + S * .05, F * .42, F * .045, 0, 0, 7); ctx.fill(); ctx.restore();
+          if (trim < 1) { ctx.save(); ctx.globalAlpha = fade * (1 - trim); const k = 1 + trim * .1; ctx.translate(cx, fyT + F / 2); ctx.scale(k, k); ctx.drawImage(fab, -F / 2, -F / 2, F, F); ctx.restore(); }
+          if (trim > 0) {
+            ctx.save(); cushionPath(x0, y0, x1, y1, puff * F * .05); ctx.clip();
+            const k = 1 + puff * .03; ctx.translate(cx, fyT + F / 2); ctx.scale(k, k); ctx.drawImage(fab, -F / 2, -F / 2, F, F); ctx.restore();
+            if (puff > 0) {
+              ctx.save(); cushionPath(x0, y0, x1, y1, puff * F * .05); ctx.clip();
+              const g = ctx.createRadialGradient(cx - F * .1, fyT + F * .4, F * .05, cx, fyT + F / 2, F * .62);
+              g.addColorStop(0, `rgba(255,255,255,${.16 * puff})`); g.addColorStop(.6, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${.32 * puff})`);
+              ctx.fillStyle = g; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.restore();
+            }
+          }
+          if (cut > 0 && trim < 1) {
+            ctx.save(); ctx.globalAlpha *= 1 - trim; ctx.setLineDash([7 * dpr, 5 * dpr]); ctx.strokeStyle = "#1f1c18"; ctx.lineWidth = 1.4 * dpr;
+            const hd = perimeterPath(x0, y0, x1, y1, cut); ctx.stroke(); ctx.setLineDash([]);
+            if (cut < 1) { ctx.fillStyle = "#1f1c18"; ctx.font = `${22 * dpr}px serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("✂", hd[0], hd[1]); }
+            ctx.restore();
+          }
+          if (seam > 0) {
+            const s2 = F * .035; ctx.save(); ctx.globalAlpha *= 1 - puff * .55; ctx.setLineDash([6 * dpr, 4 * dpr]); ctx.strokeStyle = "#f7f3ec"; ctx.lineWidth = 1.8 * dpr;
+            perimeterPath(x0 + s2, y0 + s2, x1 - s2, y1 - s2, seam); ctx.stroke(); ctx.restore();
+          }
+          if (tas > 0) {
+            const L = F * .13 * tas;
+            tassel(x0, y0, Math.PI * .75, L, 1); tassel(x1, y0, -Math.PI * .75, L, 1);
+            tassel(x1, y1, -Math.PI * .25, L, 1); tassel(x0, y1, Math.PI * .25, L, 1);
+          }
+          // 6. checked and tagged
+          const chk = seg(u, 5.3, 5.55), tag = io(seg(u, 5.42, 5.72));
+          if (chk > 0) {
+            const r = F * .085, sx = x1 - r * .2, sy = y0 + r * .2;
+            ctx.save(); ctx.globalAlpha *= Math.min(1, chk * 3) * .92; ctx.fillStyle = "#4f5138";
+            ctx.beginPath(); ctx.arc(sx, sy, r * Math.min(1, chk * 2.5), 0, 7); ctx.fill();
+            ctx.strokeStyle = "#f7f3ec"; ctx.lineWidth = 2.4 * dpr; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            const p = seg(chk, .35, 1); ctx.beginPath(); ctx.moveTo(sx - r * .42, sy);
+            if (p > 0) ctx.lineTo(sx - r * .42 + r * .3 * Math.min(1, p * 2), sy + r * .3 * Math.min(1, p * 2));
+            if (p > .5) ctx.lineTo(sx - r * .12 + r * .55 * (p - .5) * 2, sy + r * .3 - r * .62 * (p - .5) * 2);
+            ctx.stroke(); ctx.restore();
+          }
+          if (tag > 0) {
+            const ax = x0 + F * .02, ay = y1 - F * .02, sw = Math.sin(u * 14) * .06 * (1 - seg(u, 5.72, 5.9));
+            ctx.save(); ctx.translate(ax, ay); ctx.rotate(.35 + sw);
+            const len = F * .16 * tag;
+            ctx.strokeStyle = "#5d5850"; ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, len); ctx.stroke();
+            ctx.globalAlpha *= tag; ctx.translate(0, len);
+            const tw = F * .16, th = F * .22;
+            ctx.fillStyle = "#f2efe6"; ctx.strokeStyle = "rgba(0,0,0,.15)";
+            ctx.beginPath(); ctx.moveTo(-tw * .28, 0); ctx.lineTo(tw * .28, 0); ctx.lineTo(tw / 2, th * .14); ctx.lineTo(tw / 2, th); ctx.lineTo(-tw / 2, th); ctx.lineTo(-tw / 2, th * .14); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#1f1c18"; ctx.textAlign = "center"; ctx.font = `500 ${tw * .14}px Cormorant Garamond, serif`; ctx.fillText("NIRVANA", 0, th * .45);
+            ctx.font = `italic ${tw * .13}px Cormorant Garamond, serif`; ctx.fillStyle = "#9c5230"; ctx.fillText("Made in India", 0, th * .7);
+            ctx.restore();
+          }
+          ctx.restore();
+
+          // 4. colourway chips under the cloth
+          const chipAl = seg(u, 3.25, 3.4) * (1 - seg(u, 4.2, 4.35));
+          if (chipAl > 0) {
+            const act = u < 3.48 ? 0 : u < 3.83 ? 1 : u < 4.1 ? 2 : 0;
+            ctx.save(); ctx.globalAlpha = chipAl; ctx.textAlign = "center"; ctx.textBaseline = "top";
+            ctx.font = `${12 * dpr}px Jost, sans-serif`;
+            [0, 1, 2].forEach(n => {
+              const x = cx + (n - 1) * S * .3, y = fyT + F + S * .13, r = S * .045, P = PALS[n];
+              const on = n === act;
+              ctx.fillStyle = P[1]; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+              ctx.fillStyle = P[2]; ctx.beginPath(); ctx.arc(x, y, r, Math.PI * .25, Math.PI * 1.25); ctx.fill();
+              ctx.lineWidth = 1.5 * dpr; ctx.strokeStyle = on ? "#1f1c18" : "rgba(0,0,0,.15)"; ctx.beginPath(); ctx.arc(x, y, r + 4 * dpr, 0, 7); ctx.stroke();
+              ctx.fillStyle = on ? "#1f1c18" : "#8a8378"; ctx.fillText(NAMES[n], x, y + r + 10 * dpr);
+            });
+            ctx.restore();
+          }
+
+          // the shuttle running the current weft row
+          if (rows > 0 && rows < N) {
+            const j = Math.floor(rows), f = rows - j, dir = j % 2 ? -1 : 1;
+            const sx = fxL + (dir > 0 ? f : 1 - f) * F, sy = fyT + (j + .5) * c;
+            ctx.save(); ctx.fillStyle = "#8a5a33"; ctx.translate(sx, sy); ctx.beginPath();
+            ctx.moveTo(-S * .07, 0); ctx.quadraticCurveTo(0, -S * .022, S * .07, 0); ctx.quadraticCurveTo(0, S * .022, -S * .07, 0); ctx.fill();
+            ctx.fillStyle = PALS[0][sett(j)]; ctx.fillRect(-S * .025, -S * .006, S * .05, S * .012); ctx.restore();
+          }
+        }
+        // the real piece takes over at the end
+        const ph = io(seg(u, 5.68, 5.95));
+        photo.style.opacity = ph; photo.style.setProperty("--ph", ph);
+      }
+
+      /* ---- scroll drives u; smoothed so the scrub feels like film ---- */
+      let target = 0, shown = -1, raf = 0, lastK = -1;
+      function readScroll() {
+        const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+        target = clamp01(-r.top / span) * 6;
+      }
+      function tick() {
+        raf = 0;
+        const d = target - shown;
+        shown = Math.abs(d) < .002 || reduce || shown < 0 ? target : shown + d * .16;
+        draw(shown);
+        const u = shown;
+        chs.forEach((el, i) => {
+          const dist = u - (i + .5);
+          let o = clamp01((.5 - Math.abs(dist)) * 4.2);
+          if (i === 0 && u < .5) o = 1; if (i === CH.length - 1 && u > 5.5) o = 1;
+          el.style.opacity = o; el.style.transform = `translateY(calc(${mob ? 0 : -50}% + ${(-dist * 46).toFixed(1)}px))`;
+          el.style.pointerEvents = o > .6 ? "auto" : "none";
+        });
+        const k = Math.min(5, Math.floor(u));
+        if (k !== lastK) { lastK = k; countB.textContent = String(k + 1).padStart(2, "0"); nameEl.textContent = CH[k].n; }
+        sec.style.setProperty("--p", (u / 6).toFixed(4));
+        sec.classList.toggle("scrolled", u > .08);
+        if (shown !== target) raf = requestAnimationFrame(tick);
+      }
+      const kick = () => { readScroll(); if (!raf) raf = requestAnimationFrame(tick); };
+      addEventListener("scroll", kick, { passive: true });
+      addEventListener("resize", () => { size(); shown = -1; kick(); });
+      size(); kick();
+      document.fonts && document.fonts.ready.then(() => { shown = -1; kick(); });
+    }
+  }
+
 })();
