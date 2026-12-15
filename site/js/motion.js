@@ -291,26 +291,115 @@
     addEventListener("resize", layout);
   }
 
-  /* ================= 5. CONTACT: STITCH PROGRESS ================= */
+  /* ================= 5. CONTACT: ONE QUESTION AT A TIME ================= */
   const form = $("#quote-form");
   if (form) {
-    const brief = new URLSearchParams(location.search).get("brief");
-    const ta = $("textarea[name=comments]", form);
+    const q = new URLSearchParams(location.search);
+    const brief = q.get("brief"), ta = $("textarea[name=comments]", form);
     if (brief && ta && !ta.value) ta.value = brief;
-    const req = $$("[required]", form).filter(el => el.type !== "hidden");
-    const bar = document.createElement("div");
-    bar.className = "form-seam"; bar.innerHTML = '<div class="form-seam-track"><i></i></div><span></span>';
-    form.prepend(bar);
-    const fill = $("i", bar), label = $("span", bar);
-    const check = () => {
-      const groups = new Set(), done = new Set();
-      req.forEach(el => { const k = el.type === "radio" ? "r:" + el.name : el; groups.add(k); if (el.type === "radio" ? el.checked : el.value.trim()) done.add(k); });
-      const k = groups.size ? done.size / groups.size : 0;
-      fill.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`;
-      label.textContent = k >= 1 ? "Brief complete, ready to send" : `${done.size} of ${groups.size} required details`;
-      bar.classList.toggle("done", k >= 1);
+    const fieldOf = sel => $(sel, form)?.closest(".field");
+    const intentF = $("input[name=intent]", form).closest(".field");
+    const two = $(".two", form), note = $("[data-buyer-note]", form), qlist = $("#quote-list", form);
+    const prodF = fieldOf("#f-product"), qtyF = fieldOf("#f-qty"), customF = fieldOf("#f-custom"), msgF = fieldOf("#f-msg");
+    const nameF = fieldOf("#f-name"), compF = fieldOf("#f-company"), mailF = fieldOf("#f-email"), ctryF = fieldOf("#f-country"), buyF = fieldOf("#f-buyer");
+    const sendRow = $(".btn-row", form);
+    // a delivery address, only asked for samples
+    const addrF = document.createElement("div"); addrF.className = "field";
+    addrF.innerHTML = '<label for="f-address">Where should we send the sample? *</label><textarea id="f-address" name="address" rows="3" placeholder="Name, street, city, postcode, country"></textarea>';
+    const addr = $("textarea", addrF);
+
+    const COPY = {
+      quote:         ["What are you looking for?", "Anything we should know?", "Where should we send the prices?"],
+      sample:        ["Which product would you like to see?", "Which design, colour or size?", "Where should we send it?"],
+      customisation: ["What would you like to make?", "Tell us what to change", "Where should we reply?"],
     };
-    form.addEventListener("input", check); form.addEventListener("change", check); check();
+    const steps = [
+      { el: [intentF], t: "What would you like?" },
+      { el: [prodF, qlist, qtyF], k: 0 },
+      { el: [customF, msgF], k: 1, optional: true },
+      { el: [nameF, mailF, compF, addrF, ctryF, buyF, note], k: 2 },
+    ];
+    // build the step panels from the existing fields
+    const wrap = document.createElement("div"); wrap.className = "fs-steps";
+    steps.forEach((st, i) => {
+      const panel = document.createElement("section"); panel.className = "fs-step"; panel.hidden = i !== 0;
+      panel.innerHTML = `<h2 class="fs-q" tabindex="-1"></h2>`;
+      const body = document.createElement("div"); body.className = i === 3 ? "fs-body two" : "fs-body";
+      st.el.forEach(e => e && body.append(e));
+      panel.append(body); st.panel = panel; st.title = $(".fs-q", panel); wrap.append(panel);
+    });
+    if (two && !two.children.length) two.hidden = true;
+    form.prepend(wrap);
+    const head = document.createElement("div"); head.className = "fs-head";
+    head.innerHTML = '<div class="form-seam-track"><i></i></div><span class="fs-count"></span>';
+    form.prepend(head);
+    const nav = document.createElement("div"); nav.className = "fs-nav";
+    nav.innerHTML = '<button type="button" class="fs-back">← Back</button><button type="button" class="btn btn-primary fs-next">Next</button><button type="button" class="fs-skip">Skip this</button>';
+    wrap.after(nav);
+    sendRow.classList.add("fs-send");
+    const back = $(".fs-back", nav), next = $(".fs-next", nav), skip = $(".fs-skip", nav), fill = $(".form-seam-track i", head), count = $(".fs-count", head);
+    form.classList.add("stepped");
+
+    // step 1 as big tappable cards
+    const cards = $$("label", intentF); intentF.classList.add("fs-cards");
+    const HINT = { quote: "Prices, MOQ and lead time", sample: "Feel the fabric before you order", customisation: "Your colours, sizes or branding" };
+    const LABEL = { quote: "Get prices", sample: "Request a sample", customisation: "Make it custom" };
+    cards.forEach(l => {
+      const v = $("input", l).value;
+      const tn = [...l.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (tn) tn.textContent = " " + (LABEL[v] || tn.textContent.trim());
+      l.insertAdjacentHTML("beforeend", `<small>${HINT[v] || ""}</small>`);
+    });
+    const fl = $(".field-label", intentF); if (fl) fl.hidden = true;
+
+    const intent = () => $("input[name=intent]:checked", form)?.value || "quote";
+    let cur = 0;
+    function show(i, focus = true) {
+      cur = Math.max(0, Math.min(steps.length - 1, i));
+      const it = intent(), sample = it === "sample";
+      addrF.hidden = !sample; addr.required = sample;
+      steps.forEach((st, k) => { st.panel.hidden = k !== cur; st.title.textContent = st.t || COPY[it][st.k]; });
+      $("#f-company").required = !sample;   // a sample sent to someone's home does not need a company name
+      $("label", compF).textContent = sample ? "Company (if any)" : "Company *";
+      $("label", mailF).textContent = sample ? "Email *" : "Business email *";
+      const last = cur === steps.length - 1;
+      back.hidden = cur === 0; next.hidden = last || cur === 0; skip.hidden = !steps[cur].optional;
+      sendRow.hidden = !last;
+      $("button[type=submit]", sendRow).textContent = sample ? "Send sample request" : it === "customisation" ? "Send my idea" : "Get my quote";
+      fill.style.clipPath = `inset(0 ${(1 - (cur + 1) / steps.length) * 100}% 0 0)`;
+      count.textContent = `Step ${cur + 1} of ${steps.length}`;
+      if (!reduce) steps[cur].panel.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+      if (focus) {
+        const f = $("input:not([type=radio]), select, textarea", steps[cur].panel);
+        (f && cur > 0 ? f : steps[cur].title).focus({ preventScroll: true });
+        head.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+    function valid() {
+      const bad = $$("input, select, textarea", steps[cur].panel).find(el => !el.closest("[hidden]") && !el.checkValidity());
+      if (bad) { bad.reportValidity(); return false; }
+      return true;
+    }
+    next.addEventListener("click", () => { if (valid()) show(cur + 1); });
+    skip.addEventListener("click", () => show(cur + 1));
+    back.addEventListener("click", () => show(cur - 1));
+    cards.forEach(l => l.addEventListener("click", () => setTimeout(() => { if (cur === 0) show(1); }, reduce ? 0 : 220)));
+    form.addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && cur < steps.length - 1) { e.preventDefault(); if (valid()) show(cur + 1); }
+    });
+    // keep what was typed if the page is reloaded mid-way (this tab only, cleared on send)
+    const KEY = "nirvana-form-draft", KEEP = ["name", "company", "email", "country", "quantity", "customisation", "comments", "address"];
+    try {
+      const d = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+      KEEP.forEach(k => { const el = form.elements[k]; if (el && d[k] && !el.value) el.value = d[k]; });
+    } catch {}
+    form.addEventListener("input", () => {
+      const d = {}; KEEP.forEach(k => { const el = form.elements[k]; if (el?.value) d[k] = el.value; });
+      try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+    });
+    form.addEventListener("submit", () => { if (form.checkValidity()) try { sessionStorage.setItem(KEY, "{}"); } catch {} });
+    // arriving from "Get a quote" or "Request a sample" skips the first question
+    show(q.get("intent") ? 1 : 0, false);
   }
 
   /* ================= SCROLL JOURNEY: something moves all the way down ================= */
@@ -510,27 +599,27 @@
     const WORLDS = [
       { name: "Harvest Plaid", kicker: "Kitchen & Table Coordinates", word: "PLAID", img: "harvest-plaid-set-scene-lg.webp",
         line: "One plaid carried across the whole table and kitchen: tablecloth, runner, placemats, napkins, aprons, oven gloves and cushions.",
-        chips: ["13 coordinated pieces", "Coordinated print"], coll: "kitchen-table-coordinates",
+        chips: ["13 coordinated pieces", "Coordinated print"], coll: "kitchen-table-coordinates", pid: "hp-tablecloth",
         bg: "#6a2c1e", pal: ["#c0503a", "#2f4a5c", "#d69a2d", "#efe6d4"], sw: ["hp-placemat-sm.webp@24% 45%", "hp-napkin-sm.webp@50% 50%"] },
       { name: "Emerald Herringbone", kicker: "Recycled Cotton Kitchen Towels", word: "WEAVE", img: "2402-25-lg.webp",
         line: "Herringbone, waffle and gingham, yarn-dyed and woven in RC 80/20 recycled cotton. Three towels to a set, 45×70 cm.",
-        chips: ["190 gsm", "Yarn-dyed weave", "MOQ 500 sets"], coll: "kitchen-towels-2402",
+        chips: ["190 gsm", "Yarn-dyed weave", "MOQ 500 sets"], coll: "kitchen-towels-2402", pid: "2402-25",
         bg: "#0d4636", pal: ["#1f8a5e", "#f3f0e6", "#0a3328", "#f3f0e6"], sw: ["2402-25-sm.webp", "2402-34-sm.webp"] },
       { name: "Bobble Cross", kicker: "Handwoven Tassel Cushions", word: "LOOM", img: "cc-2503-09-lg.webp",
         line: "Handwoven cotton with a raised bobble motif, a navy band and tassels at every corner, backed in cotton duck.",
-        chips: ["Handwoven", "Tufting & loops", "15 designs"], coll: "woven-tassel-2503",
+        chips: ["Handwoven", "Tufting & loops", "15 designs"], coll: "woven-tassel-2503", pid: "cc-2503-09",
         bg: "#1a2643", pal: ["#2e4277", "#efe6d4", "#c9a64a", "#efe6d4"], sw: ["cc-2503-08-sm.webp", "cc-2503-01-sm.webp"] },
       { name: "Damask Bloom", kicker: "Artisan Collection", word: "STITCH", img: "2408-01-lg.webp",
         line: "Dense hand embroidery on dyed cotton slub, finished by hand with a blanket-stitched edge.",
-        chips: ["Hand embroidery", "50×50 cm", "14 designs"], coll: "artisan-collection",
+        chips: ["Hand embroidery", "50×50 cm", "14 designs"], coll: "artisan-collection", pid: "2408-01",
         bg: "#71451f", pal: ["#b4552d", "#8c8a5a", "#e9dcc3", "#d9a441"], sw: ["2408-01-sm.webp", "2408-05-sm.webp"] },
       { name: "Red Snowflake", kicker: "Signature Embroidered Cushions", word: "FESTIVE", img: "dnr2406-05-lg.webp",
         line: "Chain-stitch embroidery and bead work on dyed cotton, from a range of more than forty seasonal designs.",
-        chips: ["Chain stitch", "Beadwork", "44 designs"], coll: "signature-cushions-2406",
+        chips: ["Chain stitch", "Beadwork", "44 designs"], coll: "signature-cushions-2406", pid: "dnr2406-05",
         bg: "#861a22", pal: ["#c8323a", "#f4efe6", "#2f5a3a", "#f4efe6"], sw: ["dnr2406-05-sm.webp", "dnr2406-20-sm.webp"] },
       { name: "Charcoal Pinstripe", kicker: "Duvet Cover Sets", word: "STRIPE", img: "nr-250225-03_a-lg.webp",
         line: "Yarn-dyed pinstripe in 100% cotton with a solid back. Duvet cover 140×200 cm with a 70×90 cm pillow case.",
-        chips: ["Yarn-dyed weave", "100% cotton", "Set of two"], coll: "bedding-duvet-sets",
+        chips: ["Yarn-dyed weave", "100% cotton", "Set of two"], coll: "bedding-duvet-sets", pid: "nr-250225-03",
         bg: "#343d47", pal: ["#5f6f80", "#eef0f2", "#b98b5e", "#eef0f2"], sw: ["nr-250225-03_a-sm.webp", "nr-250225-04_a-sm.webp"] },
     ];
 
@@ -680,7 +769,8 @@
         <h2 class="wv-title">${w.name}</h2>
         <p class="wv-line">${w.line}</p>
         <ul class="wv-chips">${w.chips.map(c => `<li>${c}</li>`).join("")}</ul>
-        <a class="wv-cta" href="${BASE}/products.html?c=${w.coll}">Explore the collection <span aria-hidden="true">→</span></a>`;
+        <div class="wv-ctas"><a class="wv-cta" href="${BASE}/products.html?c=${w.coll}">Explore the collection <span aria-hidden="true">→</span></a>
+        <a class="wv-sample" href="${BASE}/contact.html?intent=sample&amp;product=${w.pid}">Request a sample</a></div>`;
       const kids = [...copy.children];
       if (!kids.length || reduce) { copy.innerHTML = html; }
       else {
@@ -767,18 +857,17 @@
         { n: "Weave", h: "Woven, <br><em>thread by <br>thread.</em>", p: "Warp and weft set to the design: plain weave, herringbone, waffle or handloom." },
         { n: "Colour", h: "Coloured <br>to <em>your <br>brief.</em>", p: "Any design can be adapted in colour, size, fabric and finish for your range, then sampled for your sign-off." },
         { n: "Make", h: "Cut, sewn <br>and <em>finished.</em>", p: "Panels are cut, stitched and finished with the trims the design calls for: tassels, embroidery, zips." },
-        { n: "Ship", h: "Checked, <br>tagged, <br><em>shipped.</em>", p: "Every piece is inspected before packing, finished with your labels and tags, and shipped from Noida.", cta: 1 },
+        { n: "Ship", h: "Checked, <br>packed, <br><em>shipped.</em>", p: "Every piece is inspected, finished with your labels and tags, then packed and shipped from Noida.", cta: 1 },
       ];
       const sec = document.createElement("section");
       sec.className = "journey";
       sec.setAttribute("aria-label", "How a piece is made, from fibre to finished product");
       sec.innerHTML = `<div class="jr-pin">
         <canvas class="jr-cv" aria-hidden="true"></canvas>
-        <figure class="jr-photo"><img src="${BASE}/assets/products/hp-cushion-scene-lg.webp" alt="The finished Harvest Plaid cushion" loading="lazy" decoding="async"></figure>
         <p class="jr-kicker">From fibre to finished piece</p>
         ${CH.map((c, i) => `<div class="jr-ch ${i % 2 ? "right" : "left"}"><span class="jr-no">${String(i + 1).padStart(2, "0")} · ${c.n}</span>
-          <h2 class="jr-h">${c.h}</h2><p>${c.p}</p>${c.cta ? `<div class="jr-cta"><a class="btn btn-primary" href="${BASE}/contact.html">Start your brief</a>
-          <a class="link" href="${BASE}/products.html?c=kitchen-table-coordinates">See Harvest Plaid</a></div>` : ""}</div>`).join("")}
+          <h2 class="jr-h">${c.h}</h2><p>${c.p}</p>${c.cta ? `<div class="jr-cta"><a class="btn btn-primary" href="${BASE}/contact.html?intent=quote">Get a quote</a>
+          <a class="btn btn-outline" href="${BASE}/contact.html?intent=sample&amp;product=hp-cushion">Request a sample</a></div>` : ""}</div>`).join("")}
         <div class="jr-rail" aria-hidden="true"><span class="jr-count"><b>01</b> / 06</span><span class="jr-name">Fibre</span><i><b></b></i><span class="jr-hint">Scroll</span></div>
       </div>`;
       if (INTRO) {
@@ -796,7 +885,7 @@
       const introEl = $(".jr-intro", sec), kickerEl = $(".jr-kicker", sec), railEl = $(".jr-rail", sec);
       const U0 = INTRO ? -.45 : 0;   // the scroll range starts with the opening view on the home page
 
-      const cv = $(".jr-cv", sec), ctx = cv.getContext("2d"), photo = $(".jr-photo", sec);
+      const cv = $(".jr-cv", sec), ctx = cv.getContext("2d");
       const chs = $$(".jr-ch", sec), countB = $(".jr-count b", sec), nameEl = $(".jr-name", sec);
       const fab = document.createElement("canvas"), fx2 = fab.getContext("2d");
       let W = 0, H = 0, dpr = 1, S = 0, cx = 0, cy = 0, cx0 = 0, cy0 = 0, cyI = 0, bS = 1, mob = false, now = 0;
@@ -948,10 +1037,6 @@
         const side = u < .5 ? 1 : Math.cos(Math.PI * (u - .5));
         cx = mob ? cx0 : cx0 + side * W * .085;
         cy = mob && INTRO ? lerp(cyI, cy0, io(seg(u, -.3, .15))) : cy0;
-        {
-          const F = S * .9, m = F * .07;
-          Object.assign(photo.style, { width: `${(F - 2 * m) / dpr}px`, left: `${cx / dpr}px`, top: `${(cy + S * .06) / dpr}px` });
-        }
         const grow = INTRO ? io(clamp01((now - t0) / 1600)) : 1, idle = Math.max(0, 1 - Math.max(0, u) * 1.4);
         const F = S * .9, fxL = cx - F / 2, fyT = cy + S * .06 - F / 2, c = F / N;
 
@@ -1019,10 +1104,22 @@
           // 5. make: cut, trim, seam, puff, tassels
           const cut = seg(u, 4.3, 4.55), trim = io(seg(u, 4.55, 4.72)), seam = seg(u, 4.72, 4.95), puff = io(seg(u, 4.95, 5.15)), tas = io(seg(u, 5.05, 5.25));
           const m = F * .07, x0 = fxL + m, y0 = fyT + m, x1 = fxL + F - m, y1 = fyT + F - m;
-          const fade = 1 - io(seg(u, 5.7, 5.95));
-          ctx.save(); ctx.globalAlpha = fade;
+          // 6. packed: a carton rises, the cushion drops in, the flaps close, tape and a shipping label go on
+          const boxIn = io(seg(u, 5.42, 5.6)), drop = io(seg(u, 5.56, 5.72)), flaps = io(seg(u, 5.72, 5.85)), tape = seg(u, 5.84, 5.9), lab = io(seg(u, 5.88, 5.97));
+          const bw = F * 1.1, bh = F * .62, dp = bh * .24, bxL = cx - bw / 2, bxR = cx + bw / 2;
+          const boxTop = fyT + F * .54 + (1 - boxIn) * (H - fyT);
+          const fade = 1;
+          if (boxIn > 0) {
+            ctx.save(); ctx.globalAlpha = .2 * boxIn; ctx.fillStyle = "#2a2018";
+            ctx.beginPath(); ctx.ellipse(cx, boxTop + bh + F * .035, bw * .6, F * .05, 0, 0, 7); ctx.fill(); ctx.restore();
+            ctx.fillStyle = "#7d5c3b"; ctx.beginPath(); ctx.moveTo(bxL, boxTop); ctx.lineTo(bxL + dp * .7, boxTop - dp); ctx.lineTo(bxR - dp * .7, boxTop - dp); ctx.lineTo(bxR, boxTop); ctx.closePath(); ctx.fill();
+          }
+          ctx.save();
+          if (flaps >= 1) ctx.globalAlpha = 0;
+          { const dy = drop * (boxTop + bh * .32 - (fyT + F / 2)), ds = 1 - drop * .32;
+            ctx.translate(cx, fyT + F / 2 + dy); ctx.scale(ds, ds); ctx.translate(-cx, -(fyT + F / 2)); }
           // shadow
-          ctx.save(); ctx.globalAlpha = fade * (.14 + puff * .12); ctx.fillStyle = "#2a2018";
+          ctx.save(); ctx.globalAlpha *= (1 - boxIn) * (.14 + puff * .12); ctx.fillStyle = "#2a2018";
           ctx.beginPath(); ctx.ellipse(cx, fyT + F + S * .05, F * .42, F * .045, 0, 0, 7); ctx.fill(); ctx.restore();
           if (trim < 1) { ctx.save(); ctx.globalAlpha = fade * (1 - trim); const k = 1 + trim * .1; ctx.translate(cx, fyT + F / 2); ctx.scale(k, k); ctx.drawImage(fab, -F / 2, -F / 2, F, F); ctx.restore(); }
           if (trim > 0) {
@@ -1066,6 +1163,7 @@
             const ax = x0 + F * .02, ay = y1 - F * .02, sw = Math.sin(u * 14) * .06 * (1 - seg(u, 5.72, 5.9));
             ctx.save(); ctx.translate(ax, ay); ctx.rotate(.35 + sw);
             const len = F * .16 * tag;
+            ctx.globalAlpha *= 1 - drop;
             ctx.strokeStyle = "#5d5850"; ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, len); ctx.stroke();
             ctx.globalAlpha *= tag; ctx.translate(0, len);
             const tw = F * .16, th = F * .22;
@@ -1076,6 +1174,43 @@
             ctx.restore();
           }
           ctx.restore();
+          if (boxIn > 0) {
+            const g = ctx.createLinearGradient(0, boxTop, 0, boxTop + bh); g.addColorStop(0, "#d2ab79"); g.addColorStop(1, "#b78d5c");
+            ctx.fillStyle = g; ctx.fillRect(bxL, boxTop, bw, bh);
+            ctx.strokeStyle = "rgba(70,45,20,.28)"; ctx.lineWidth = dpr; ctx.strokeRect(bxL, boxTop, bw, bh);
+            ctx.fillStyle = "rgba(70,45,20,.55)"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+            ctx.font = `600 ${bh * .15}px Jost, sans-serif`; ctx.fillText("↑↑", bxL + bw * .07, boxTop + bh * .14);
+            ctx.font = `500 ${bh * .058}px Jost, sans-serif`; ctx.fillText("THIS WAY UP", bxL + bw * .07, boxTop + bh * .36);
+            ctx.fillText("FRAGILE · KEEP DRY", bxL + bw * .07, boxTop + bh * .47);
+            // the two flaps swing up and over
+            [-1, 1].forEach(sd => {
+              const A = [cx + sd * bw / 2, boxTop], B = [cx + sd * (bw / 2 - dp * .7), boxTop - dp];
+              const lift = Math.sin(Math.PI * flaps) * bw * .22;
+              const far = (P, closedY) => [lerp(P[0] + sd * bw * .17, cx, flaps), lerp(P[1] - bw * .4, closedY, flaps) - lift];
+              const A2 = far(A, boxTop), B2 = far(B, boxTop - dp);
+              ctx.fillStyle = flaps > .5 ? "#d8b384" : "#a7804f";
+              ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...B2); ctx.lineTo(...A2); ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = "rgba(70,45,20,.25)"; ctx.stroke();
+            });
+            if (tape > 0) {
+              const tw = bw * .1; ctx.fillStyle = "rgba(226,206,160,.95)";
+              ctx.beginPath(); ctx.moveTo(cx - tw / 2, boxTop); ctx.lineTo(cx - tw / 2 * .8, boxTop - dp); ctx.lineTo(cx + tw / 2 * .8, boxTop - dp); ctx.lineTo(cx + tw / 2, boxTop); ctx.closePath(); ctx.fill();
+              ctx.fillRect(cx - tw / 2, boxTop, tw, bh * .3 * tape);
+            }
+            if (lab > 0) {
+              const lw = bw * .36, lh = bh * .52, k = 1.25 - .25 * lab;
+              ctx.save(); ctx.globalAlpha *= lab; ctx.translate(cx + bw * .1 + lw / 2, boxTop + bh * .35 + lh / 2); ctx.rotate(-.03); ctx.scale(k, k);
+              ctx.fillStyle = "#fbf8f1"; ctx.fillRect(-lw / 2, -lh / 2, lw, lh); ctx.strokeStyle = "rgba(0,0,0,.12)"; ctx.strokeRect(-lw / 2, -lh / 2, lw, lh);
+              ctx.fillStyle = "#1f1c18"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+              const px = -lw / 2 + lw * .08;
+              ctx.font = `600 ${lh * .1}px Jost, sans-serif`; ctx.fillText("NIRVANA OVERSEAS", px, -lh / 2 + lh * .09);
+              ctx.font = `${lh * .085}px Jost, sans-serif`; ctx.fillStyle = "#5d5850"; ctx.fillText("Noida, India", px, -lh / 2 + lh * .25);
+              ctx.fillStyle = "#9c5230"; ctx.font = `italic ${lh * .13}px Cormorant Garamond, serif`; ctx.fillText("→ to your door", px, -lh / 2 + lh * .39);
+              ctx.fillStyle = "#1f1c18";
+              for (let i = 0, x = px; x < lw / 2 - lw * .08; i++) { const w = (i * 7 % 3 + 1) * lw * .012; ctx.fillRect(x, lh * .18, w, lh * .22); x += w + lw * .014; }
+              ctx.restore();
+            }
+          }
 
           // 4. colourway chips under the cloth
           const chipAl = seg(u, 3.25, 3.4) * (1 - seg(u, 4.2, 4.35));
@@ -1103,9 +1238,6 @@
             ctx.fillStyle = PALS[0][sett(j)]; ctx.fillRect(-S * .025, -S * .006, S * .05, S * .012); ctx.restore();
           }
         }
-        // the real piece takes over at the end
-        const ph = io(seg(u, 5.68, 5.95));
-        photo.style.opacity = ph; photo.style.setProperty("--ph", ph);
       }
 
       /* ---- scroll drives u; smoothed so the scrub feels like film ---- */

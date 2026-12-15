@@ -37,7 +37,13 @@ const ENQUIRY_EMAIL = "info@nirvanaoverseas.com";
 
   /* ---------- header menu ---------- */
   const mb = $(".menu-btn"), drawer = $("#drawer");
-  mb && mb.addEventListener("click", () => { const o = drawer.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+  const setMenu = o => {
+    if (o) drawer.style.setProperty("--drawer-top", `${Math.max(0, mb.closest("header").getBoundingClientRect().bottom)}px`);
+    drawer.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); if (o) drawer.scrollTop = 0;
+  };
+  mb && mb.addEventListener("click", () => setMenu(!drawer.classList.contains("open")));
+  drawer && drawer.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer?.classList.contains("open")) { setMenu(false); mb.focus(); } });
 
   /* ---------- reveal on scroll (disabled by CSS for reduced motion) ---------- */
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
@@ -161,7 +167,7 @@ const ENQUIRY_EMAIL = "info@nirvanaoverseas.com";
       const data = {
         intent: f.intent, name: f.name, company: f.company, email: f.email, country: f.country,
         buyer_type: label(bs), product_of_interest: label(ps), estimated_quantity: f.quantity,
-        customisation: f.customisation, comments: f.comments, quote_list: designs.join("; "), page: location.href,
+        customisation: f.customisation, comments: f.comments, delivery_address: f.address, quote_list: designs.join("; "), page: location.href,
       };
       const status = $("[data-form-status]");
       const done = msg => { status.hidden = false; status.textContent = msg; status.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
