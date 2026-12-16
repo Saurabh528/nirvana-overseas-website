@@ -1,7 +1,7 @@
 """Local preview server for site/ that disables browser caching, so a rebuild always shows up.
 Serves under the same BASE path as the live site (see build_pages.py), so links behave identically.
 
-  .venv/bin/python scripts/serve.py        # http://127.0.0.1:8790/nirvana-overseas-website/
+  .venv/bin/python scripts/serve.py        # http://127.0.0.1:8790/
 """
 import functools, http.server, sys
 from pathlib import Path

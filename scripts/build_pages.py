@@ -14,11 +14,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-# Where the site is served. GitHub Pages (project site) serves it under /<repo-name>.
-# When nirvanaoverseas.com is pointed at GitHub Pages (Settings > Pages > Custom domain), set
-# BASE = "" and SITE_URL = "https://nirvanaoverseas.com", then rebuild.
-BASE = "/nirvana-overseas-website"
-SITE_URL = "https://saurabh528.github.io" + BASE
+# Where the site is served: www.nirvanaoverseas.com (GitHub Pages custom domain, see site/CNAME),
+# so pages live at the root. To serve it from https://saurabh528.github.io/nirvana-overseas-website
+# again, set BASE = "/nirvana-overseas-website" and SITE_URL = "https://saurabh528.github.io" + BASE.
+BASE = ""
+SITE_URL = "https://www.nirvanaoverseas.com"
 
 COMPANY = dict(
     email="info@nirvanaoverseas.com", email_direct="abhay@nirvanaoverseas.com",
